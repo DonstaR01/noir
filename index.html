@@ -84,6 +84,68 @@ body{font-family:var(--en),var(--kr)}
 .top-secret{letter-spacing:.055em}
 .track strong{font-weight:400}
 @media(max-width:680px){.wordmark{font-size:clamp(32px,10.5vw,70px)}.paper-head h1{font-size:24px}.file-copy b{font-size:18px}.paper-head .paper-note{letter-spacing:.08em}}
+
+/* v0.09 — faction destinations */
+.main{isolation:isolate;min-height:100svh}
+.desk,.props,.vignette{z-index:1;transition:opacity .85s ease,transform .85s cubic-bezier(.22,.65,.25,1)}
+.case-stage{z-index:2;pointer-events:none}.casefile{pointer-events:auto}
+.desktop-header{z-index:3}.mainfoot{z-index:6}
+.faction{position:absolute;inset:0;z-index:0;overflow:hidden;display:grid;place-items:center;min-height:100svh;visibility:hidden;pointer-events:none;background:#100e0e;--accent:#dbc08b}
+.faction[data-kind=police]{--accent:#b4c9dd}.faction[data-kind=detective]{--accent:#d5c6a5}
+.faction.prepared{visibility:visible}.faction.active{pointer-events:auto;z-index:4}
+.faction-bg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;object-position:center;opacity:0;filter:blur(9px) brightness(.75);transform:scale(1.055);transition:opacity 1.25s ease,filter 1.5s ease,transform 1.8s ease}
+.faction.reveal .faction-bg{opacity:1;filter:blur(2px) brightness(.79);transform:scale(1.01)}
+.faction-shade{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,#090d1160 0%,#10101225 43%,#07090bb0 100%),linear-gradient(0deg,#08090dc9,transparent 29%,transparent 74%,#08090d85);transition:opacity 1s}
+.faction.reveal .faction-shade{opacity:1}
+.faction-content{position:relative;z-index:1;text-align:center;width:min(94%,1200px);padding:92px 18px 135px;opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.faction.reveal .faction-content{opacity:1;transform:translateY(0);transition-delay:.42s}.faction.active .faction-content{pointer-events:auto}
+.faction-kicker{font-size:clamp(10px,1.1vw,13px);letter-spacing:.32em;color:var(--accent);text-shadow:0 2px 9px #000;margin:0 0 24px}
+.faction-title{font:400 clamp(35px,5.9vw,91px)/1.12 var(--en);letter-spacing:.025em;color:#f4e9d5;text-shadow:0 3px 8px #000,0 0 30px #000b;margin:0 auto;max-width:1100px;text-wrap:balance;overflow-wrap:anywhere}
+.faction-rule{margin:26px auto 32px;height:1px;max-width:220px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.roster-btn{min-height:54px;min-width:230px;padding:15px 28px;color:#f4e8d4;background:#121316c9;border:1px solid var(--accent);font:400 17px var(--en);letter-spacing:.055em;box-shadow:0 7px 25px #0005;transition:background .2s,color .2s,transform .2s}
+.roster-btn:hover{background:var(--accent);color:#1b1a19;transform:translateY(-3px)}
+.faction-back{position:absolute;top:25px;left:26px;z-index:2;border:1px solid #e5d6b65c;background:#111315c9;padding:12px 15px;color:#e6d7bc;font:400 13px var(--en);opacity:0;transition:opacity .5s;pointer-events:none}
+.faction.active .faction-back{opacity:1;pointer-events:auto}.faction-back:hover{border-color:var(--accent)}
+body.faction-out .casefile{transform:translate3d(-135vw,0,0) rotate(-2deg);opacity:0;transition:transform 1.05s cubic-bezier(.65,.05,.25,1),opacity .9s ease;pointer-events:none}
+body.faction-out .desk,body.faction-out .props,body.faction-out .vignette{transform:translate3d(110vw,0,0);opacity:0;transition:transform 1.15s cubic-bezier(.65,.05,.25,1),opacity 1.05s ease}
+body.faction-out .desktop-header{opacity:0;visibility:hidden}
+body.faction-out .case-stage{visibility:hidden;transition:visibility 0s 1.15s}
+body.faction-out .main{background:#100e0e}
+.roster-dialog{width:min(90vw,540px);background:#191816;color:#eadbc3;border:1px solid #a58b61;padding:32px;text-align:center;box-shadow:0 20px 80px #0009}
+.roster-dialog::backdrop{background:#050609ba;backdrop-filter:blur(4px)}.roster-dialog h2{font:400 28px var(--en);margin:14px 0}.roster-dialog p{font:400 15px/1.7 var(--kr);color:#c2b4a1}.roster-dialog .roster-btn{min-width:130px;margin-top:12px;font-size:14px}
+@media(max-width:680px){.faction-content{padding:100px 8px 170px}.faction-title{font-size:clamp(30px,8.2vw,55px)}.faction-back{top:14px;left:14px}.faction-bg{object-position:center}.faction-kicker{letter-spacing:.18em}.roster-btn{min-width:190px}.faction-rule{margin:20px auto 24px}}
+@media(prefers-reduced-motion:reduce){.faction-bg,.faction-shade,.faction-content,.faction-back,.roster-btn,body.faction-out .casefile,body.faction-out .desk,body.faction-out .props,body.faction-out .vignette,body.faction-out .case-stage{transition:none!important}}
+
+
+/* v0.10 — world archive and interactive map */
+button{-webkit-tap-highlight-color:transparent}
+@media(min-width:1051px){.folder{padding-top:80px}.photo{top:8vh;right:9vw;width:120px;height:150px}.note-card{right:10vw;bottom:10vh;width:158px;height:142px}.note-card:after{line-height:1.35}.world-entry{background:linear-gradient(145deg,#302920,#181613)}}
+@media(min-width:1051px) and (max-height:790px){.photo,.note-card{display:none}}
+.roster-dialog{--accent:#dbc08b;pointer-events:auto;max-height:85dvh;overflow:auto}.roster-dialog .roster-btn{pointer-events:auto}
+.case-stage{display:grid;grid-template-columns:minmax(0,880px) minmax(200px,300px);gap:clamp(24px,4vw,80px);justify-content:center;padding-inline:clamp(24px,5vw,100px)}
+.casefile{width:100%;margin-left:0;min-width:0}
+.world-entry{position:relative;pointer-events:auto;align-self:center;justify-self:center;width:100%;max-width:290px;padding:32px 24px 27px;border:1px solid #c4a87988;outline:1px solid #b99a683d;outline-offset:5px;background:linear-gradient(145deg,#302920,#181613);box-shadow:0 16px 36px #0007;color:#e8d6b5;text-align:center;opacity:0;transform:translateX(-35px);transition:opacity .7s .35s,transform 1s .35s cubic-bezier(.2,.8,.2,1)}
+.files-ready .world-entry{opacity:1;transform:none}.world-entry:hover{background:#42372a;border-color:#e1c28b}.world-entry svg{width:52px;height:52px;display:block;margin:0 auto 17px;stroke:#c5a875;fill:none;stroke-width:1.2}.world-entry strong{display:block;font:650 clamp(19px,2vw,25px)/1.4 var(--kr);word-break:keep-all;margin:12px 0}.world-entry small{display:block;color:#bda889;font:12px/1.5 var(--kr)}.world-entry .mono{color:#c7aa78;font-size:10px;letter-spacing:.15em}.world-entry .entry-rule{display:block;height:1px;background:linear-gradient(90deg,transparent,#c4a87999,transparent);margin:17px 0}
+body.faction-out .world-entry{opacity:0;transform:translateX(120vw);transition:transform 1.05s cubic-bezier(.65,.05,.25,1),opacity .65s;pointer-events:none}body:not(.files-ready) .world-entry{visibility:hidden}
+/* Full-screen archive, independently scrollable; the audio controls remain outside. */
+.world{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0c0c0d;color:#e5d7bc;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .8s ease;--footspace:94px}
+.world.prepared{visibility:visible}.world.reveal{opacity:1}.world.active{z-index:4;pointer-events:auto}
+.world-map-layer{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#11171b;opacity:1;transition:opacity .65s ease;pointer-events:none}
+.world-map-bg{position:absolute;inset:-24px;background:#151a1e url('assets/ashport-map.webp') center/cover no-repeat;filter:blur(32px) brightness(.47);transform:scale(1.045);opacity:1}
+.map-wrap{position:relative;width:min(94vw,calc((100dvh - 190px) * 1.333333));aspect-ratio:4/3;max-width:1448px;transition:filter .85s ease,opacity .65s ease,transform .85s ease;filter:blur(25px) brightness(.65);transform:scale(1.04);margin-bottom:20px;box-shadow:0 12px 45px #0008}
+.map-wrap img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.world[data-view=map] .map-wrap{filter:none;transform:none;pointer-events:auto}.world[data-view=sheet] .map-wrap{filter:blur(16px) brightness(.55);transform:scale(1.035)}.world[data-view=reader] .world-map-layer{opacity:0}
+.world-top{position:absolute;z-index:8;top:22px;left:25px;right:25px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.world-top>*{pointer-events:auto}.archive-back,.archive-close{border:1px solid #b99a6877;background:#111315ed;color:#e9dac0;padding:12px 16px;font:13px/1.2 var(--en);letter-spacing:.04em;transition:background .2s,border .2s}.archive-back:hover,.archive-close:hover{border-color:#e0c18a;background:#30271c}.world-top .mono{color:#c6ac81;text-align:right;font-size:10px}
+.world-menu{position:absolute;inset:70px 18px var(--footspace);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .6s ease;pointer-events:none;visibility:hidden}.world[data-view=menu] .world-menu{opacity:1;transform:none;pointer-events:auto;visibility:visible}.world-menu h1{font:400 clamp(36px,6vw,76px)/1.1 var(--en);letter-spacing:.035em;text-shadow:0 4px 22px #000;margin:0}.world-menu .mono{color:#d0b583}.world-menu p{font:15px/1.5 var(--kr);color:#e1d4bc;margin:0 0 12px}.world-choice{display:grid;grid-template-columns:2.7em 1fr 1em;align-items:center;text-align:left;gap:14px;width:min(100%,420px);min-height:82px;background:#111315e8;border:1px solid #a58c65;color:#efdfc0;padding:18px 22px;box-shadow:0 10px 30px #0005;transition:background .2s,transform .2s}.world-choice:hover{background:#40352a;transform:translateY(-3px)}.world-choice b{font:650 21px var(--kr)}.world-choice span{font:24px var(--en);color:#c1a373}.world-choice small{display:block;font:11px var(--en);color:#bca88a;margin-top:5px;letter-spacing:.09em}
+.map-hotspot{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;pointer-events:none;visibility:hidden;isolation:isolate}.world[data-view=map] .map-hotspot{visibility:visible;pointer-events:auto}.map-hotspot svg{position:absolute;inset:-5%;width:110%;height:110%;overflow:visible;pointer-events:none}.map-hotspot path{fill:none;stroke:#df3e36;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1.03;opacity:0;filter:drop-shadow(0 1px 1px #42100f);transition:stroke-dashoffset .5s cubic-bezier(.3,.05,.35,1),opacity .12s}.map-hotspot:hover path,.map-hotspot:focus-visible path,.map-hotspot.marked path{stroke-dashoffset:0;opacity:1}.map-hotspot:focus-visible{outline:1px dashed #f1dcb5;outline-offset:5px}.map-hotspot[data-lore=mafia]{left:15.5%;top:51%;width:21%;height:20%}.map-hotspot[data-lore=detective]{left:34.8%;top:23.4%;width:20%;height:16.5%}.map-hotspot[data-lore=police]{left:70%;top:27.3%;width:22%;height:17.5%}
+.map-guide{position:absolute;bottom:calc(var(--footspace) + 3px);left:12px;right:12px;text-align:center;font:13px/1.5 var(--kr);color:#e0d2b8;opacity:0;pointer-events:none;transition:opacity .4s}.world[data-view=map] .map-guide{opacity:1}
+/* Elegant black frame and aged paper, not a fixed-height text field. */
+.world-reader{position:absolute;inset:0;background:#0b0b0c;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility 0s .65s;overflow:hidden}.world[data-view=reader] .world-reader{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease,visibility 0s}.reader-frame{position:absolute;inset:70px 24px var(--footspace);border:1px solid #9c815a;outline:1px solid #b99a6838;outline-offset:-7px;pointer-events:none}.reader-frame:before,.reader-frame:after{content:'◆';position:absolute;color:#b99a68;background:#0b0b0c;padding:0 10px;left:50%;transform:translateX(-50%);font-size:12px}.reader-frame:before{top:-8px}.reader-frame:after{bottom:-8px}.reader-scroll{position:absolute;inset:83px 36px calc(var(--footspace) + 12px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#8d7652 #171513;padding:24px clamp(12px,4vw,70px) 42px}.lore-paper{position:relative;margin:0 auto;width:min(100%,850px);min-height:500px;padding:clamp(24px,5vw,62px);background:radial-gradient(ellipse at 50% 40%,#f0e4ca 30%,#decca6 100%);color:#362b23;box-shadow:0 15px 50px #0007,inset 0 0 55px #89643b27;border:1px solid #ae9568;font-family:var(--kr);overflow-wrap:anywhere}.lore-paper:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%235b402a' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}.lore-paper>*{position:relative}.lore-paper .mono{color:#7d6448;font-size:11px;letter-spacing:.16em}.lore-paper h2{font:400 clamp(25px,4vw,44px)/1.2 var(--en);margin:20px 0 10px;letter-spacing:.01em;color:#362b23}.lore-paper h3{font:650 clamp(19px,2.8vw,27px) var(--kr);margin:0 0 26px;color:#634b36}.lore-paper hr{border:0;border-top:1px solid #a28a645e;margin:0 0 30px}.lore-text{font:400 16px/1.95 var(--kr);white-space:pre-wrap;word-break:keep-all;min-height:230px}.lore-text.placeholder{color:#7c6b54}.paper-seal{margin-top:36px;padding-top:14px;border-top:1px solid #a28a645e;text-align:right;font:11px var(--en);color:#856e50;letter-spacing:.12em}
+.world-sheet{position:absolute;inset:78px 18px var(--footspace);z-index:6;display:flex;justify-content:center;align-items:flex-end;opacity:0;visibility:hidden;transform:translateY(105%);transition:transform .85s cubic-bezier(.18,.78,.2,1),opacity .45s,visibility 0s .85s;pointer-events:none}.world[data-view=sheet] .world-sheet{opacity:1;visibility:visible;transform:none;transition:transform .85s cubic-bezier(.18,.78,.2,1),opacity .45s,visibility 0s;pointer-events:auto}.sheet-shell{width:min(100%,790px);height:min(100%,660px);display:flex;flex-direction:column;box-shadow:0 -10px 90px #0008;background:#d9c69f;border:1px solid #b49b71}.sheet-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ad9268;color:#3e3020;padding:11px 15px;flex:none}.sheet-toolbar .archive-close{background:#2d241a;color:#f1dfbd;font-size:12px;padding:9px 13px}.sheet-scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-color:#8d7652 #d8c6a1}.sheet-scroll .lore-paper{min-height:100%;width:100%;border:0;box-shadow:none;padding:clamp(20px,4.5vw,52px)}
+@media(max-width:1050px){.case-stage{grid-template-columns:minmax(0,1fr);gap:25px;padding:76px 5vw 120px}.casefile{max-width:880px;justify-self:center}.world-entry{max-width:880px;padding:17px 22px;display:grid;grid-template-columns:42px 1fr;column-gap:16px;align-items:center;text-align:left}.world-entry svg{grid-row:1/4;margin:0;width:40px;height:40px}.world-entry strong{margin:2px 0}.world-entry .entry-rule{display:none}.world-entry .mono{grid-column:2}.world-entry small{grid-column:2}.photo,.note-card{display:none}}
+@media(max-width:680px){.world{--footspace:144px}.world-top{top:12px;left:12px;right:12px}.world-top .mono{font-size:9px;max-width:120px}.archive-back{padding:10px 12px}.world-menu{gap:13px}.world-choice{min-height:70px;padding:13px 16px}.world-choice b{font-size:18px}.world-menu p{font-size:13px}.map-wrap{width:min(98vw,calc((100dvh - 225px) * 1.333333));margin-bottom:50px}.map-guide{font-size:12px}.reader-frame{inset:65px 10px var(--footspace)}.reader-scroll{inset:75px 16px calc(var(--footspace) + 9px);padding:10px 8px 25px}.lore-paper{min-height:440px}.lore-text{font-size:15px;line-height:1.85}.world-sheet{inset:65px 12px var(--footspace)}.case-stage{padding:70px 14px 175px}.casefile{margin:22px 0 0}.file-meta{flex-wrap:wrap}.top-secret{position:relative;display:table;margin:-26px 0 12px auto;top:auto;right:auto}.paper-head h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.world,.world-entry,.world-map-layer,.map-wrap,.world-menu,.world-choice,.world-reader,.world-sheet,.map-hotspot path,.map-guide{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -106,7 +168,7 @@ body{font-family:var(--en),var(--kr)}
         <div class="top-secret">Top Secret</div>
         <div class="file-meta">
           <div><strong>CASE FILE INDEX</strong><br><span>도시의 세 주요 세력 기록 열람</span></div>
-          <div><strong>LOCATION</strong><br><span>Unnamed Noir City · Restricted Desk Archive</span></div>
+          <div><strong>LOCATION</strong><br><span>Ashport · Restricted Desk Archive</span></div>
         </div>
         <div class="paper">
           <div class="paper-head">
@@ -136,12 +198,48 @@ body{font-family:var(--en),var(--kr)}
           </div>
 
           <div class="side-note mono">
-            <span>All entries are currently preview nodes.</span>
-            <span>Click interaction prepared for next step.</span>
+            <span>ASHPORT / CLASSIFIED ARCHIVES</span>
+            <span>AUTHORIZED PERSONNEL ONLY</span>
           </div>
         </div>
       </div>
     </article>
+    <button class="world-entry" id="worldOpen" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 9l13-4 12 4 13-4v34l-13 4-12-4-13 4zM18 5v34M30 9v34M9 15l5-2m8 5 4 2m8-3 5-2M9 29l5-2m8 5 4 2m8-3 5-2"/><circle cx="24" cy="24" r="4"/><path d="M24 20v-4m0 12v4m-4-8h-4m12 0h4"/></svg><span class="mono">ASHPORT / WORLD ARCHIVE</span><strong>세계관 설정 읽기</strong><small>도시와 세 세력의 기록</small><span class="entry-rule" aria-hidden="true"></span></button>
+  </section>
+
+  <section class="faction" id="faction" aria-labelledby="factionTitle" inert>
+    <img class="faction-bg" id="factionImage" alt="" aria-hidden="true">
+    <div class="faction-shade" aria-hidden="true"></div>
+    <button class="faction-back" id="factionBack" type="button">← BACK TO FILES</button>
+    <div class="faction-content">
+      <p class="faction-kicker mono" id="factionKicker">ASHPORT / CLASSIFIED ARCHIVE</p>
+      <h1 class="faction-title" id="factionTitle" tabindex="-1"></h1>
+      <div class="faction-rule" aria-hidden="true"></div>
+      <button class="roster-btn" id="rosterOpen" type="button"></button>
+    </div>
+  </section>
+  <dialog class="roster-dialog" id="rosterDialog" aria-labelledby="rosterTitle">
+    <div class="mono">PERSONNEL ARCHIVE</div>
+    <h2 id="rosterTitle"></h2>
+    <p>아직 등록된 인물 기록이 없습니다.</p>
+    <button type="button" id="rosterClose" class="roster-btn">CLOSE</button>
+  </dialog>
+
+  <section class="world" id="world" data-view="menu" aria-label="세계관 기록" inert>
+    <div class="world-map-layer">
+      <div class="world-map-bg" aria-hidden="true"></div>
+      <div class="map-wrap" id="mapWrap" inert>
+        <img src="assets/ashport-map.webp" alt="애쉬포트 도시 지도. 세 주요 세력의 위치가 표시되어 있습니다.">
+        <button class="map-hotspot" type="button" data-lore="mafia" aria-label="블랙 크라운 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M83 9 C55 -3 10 3 4 29 C-7 52 4 84 27 94 C54 107 94 87 97 57 C102 31 93 12 77 7"/></svg></button>
+        <button class="map-hotspot" type="button" data-lore="detective" aria-label="할로웨이 탐정 사무소 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M81 8 C53 -1 12 4 5 31 C-5 54 4 84 30 94 C59 104 94 85 97 56 C101 31 91 12 76 6"/></svg></button>
+        <button class="map-hotspot" type="button" data-lore="police" aria-label="애쉬포트 경찰대 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M83 8 C54 -2 10 4 4 32 C-5 60 9 85 30 94 C62 104 94 86 97 56 C100 30 92 12 77 6"/></svg></button>
+      </div>
+    </div>
+    <header class="world-top"><button class="archive-back" type="button" id="worldBack">← BACK TO FILES</button><span class="mono">ASHPORT / CLASSIFIED WORLD ARCHIVE</span></header>
+    <div class="world-menu" id="worldMenu"><span class="mono">SIN &amp; ORDER / ARCHIVES</span><h1 id="worldTitle" tabindex="-1">ASHPORT</h1><p>열람할 기록을 선택하십시오.</p><button class="world-choice" id="readWorld" type="button"><span>01</span><div><b>세계관 설정</b><small>WORLD HISTORY</small></div><span>›</span></button><button class="world-choice" id="readFactions" type="button"><span>02</span><div><b>세력 별 설정</b><small>FACTION ARCHIVES</small></div><span>›</span></button></div>
+    <p class="map-guide" id="mapGuide" tabindex="-1">지도에서 세 주요 세력의 건물 또는 명칭을 선택하십시오.</p>
+    <div class="world-reader" id="worldReader" inert><div class="reader-frame" aria-hidden="true"></div><div class="reader-scroll" id="readerScroll"><article class="lore-paper"><div class="mono">ASHPORT / WORLD RECORD 001</div><h2 id="readerTitle" tabindex="-1">SIN &amp; ORDER</h2><h3>세계관 설정</h3><hr><div class="lore-text" id="worldText"></div><div class="paper-seal">DONSTAR ORIGINAL UNIVERSE</div></article></div></div>
+    <div class="world-sheet" id="worldSheet" inert><div class="sheet-shell" role="region" aria-labelledby="sheetTitle"><div class="sheet-toolbar"><span class="mono">CLASSIFIED FACTION RECORD</span><button class="archive-close" type="button" id="sheetClose">CLOSE ×</button></div><div class="sheet-scroll" id="sheetScroll"><article class="lore-paper"><div class="mono" id="sheetIndex"></div><h2 id="sheetTitle" tabindex="-1"></h2><h3 id="sheetSubtitle"></h3><hr><div class="lore-text" id="sheetText"></div><div class="paper-seal">AUTHORIZED PERSONNEL ONLY</div></article></div></div></div>
   </section>
 
   <footer class="mainfoot">
@@ -195,8 +293,68 @@ body{font-family:var(--en),var(--kr)}
   const fmt=s=>Number.isFinite(s)?String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'):'--:--';
   function time(){document.querySelector('#time').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}
   audio.addEventListener('loadedmetadata',time);audio.addEventListener('timeupdate',time);
-  replay.addEventListener('click',()=>{clearTimeout(timer);audio.pause();audio.currentTime=0;status.textContent='';introStatus.textContent='';main.inert=true;document.body.classList.remove('entered','desk-ready','files-ready');intro.classList.remove('open');intro.hidden=false;sound.disabled=false;silent.disabled=false;phase='intro';sound.focus({preventScroll:true});});
-  document.querySelectorAll('.file-btn').forEach(btn=>btn.addEventListener('click',()=>{const map={mafia:'마피아 파일', detective:'탐정 파일', police:'경찰 파일'};const which=map[btn.dataset.file]||'선택한 파일';status.textContent=`${which} 열람 화면은 다음 단계에서 연결할 수 있어.`;setTimeout(()=>{if(status.textContent.includes(which))status.textContent='';},3200);}));
+  replay.addEventListener('click',()=>{clearTimeout(timer);resetWorld();resetFaction();audio.pause();audio.currentTime=0;status.textContent='';introStatus.textContent='';main.inert=true;document.body.classList.remove('entered','desk-ready','files-ready');intro.classList.remove('open');intro.hidden=false;sound.disabled=false;silent.disabled=false;phase='intro';sound.focus({preventScroll:true});});
+  const faction=document.querySelector('#faction'), factionImage=document.querySelector('#factionImage'), factionTitle=document.querySelector('#factionTitle'), factionBack=document.querySelector('#factionBack'), rosterOpen=document.querySelector('#rosterOpen'), rosterDialog=document.querySelector('#rosterDialog'), caseStage=document.querySelector('.case-stage');
+  const factions={
+    mafia:{title:'THE BLACK CROWN',button:'The Firm Member',image:'assets/mafia.webp',number:'01'},
+    detective:{title:'HOLLOWAY DETECTIVE AGENCY',button:'Agent List',image:'assets/detective.webp',number:'02'},
+    police:{title:'ASHPORT CONSTABULARY',button:'Officer List',image:'assets/police.webp',number:'03'}
+  };
+  const cached=Object.values(factions).map(f=>{const i=new Image();i.src=f.image;return i;});
+  let selected=null,viewTimer=0,viewTimer2=0;
+  function resetFaction(){clearTimeout(viewTimer);clearTimeout(viewTimer2);if(rosterDialog.open)rosterDialog.close();faction.classList.remove('active','reveal','prepared');faction.inert=true;caseStage.inert=false;document.body.classList.remove('faction-out');selected=null;}
+  function openFaction(btn){
+    if(phase!=='main')return;
+    selected=btn;phase='faction-opening';const f=factions[btn.dataset.file];
+    faction.dataset.kind=btn.dataset.file;factionImage.src=f.image;factionTitle.textContent=f.title;rosterOpen.textContent=f.button;document.querySelector('#factionKicker').textContent='ASHPORT / CLASSIFIED ARCHIVE / '+f.number;
+    faction.classList.add('prepared');caseStage.inert=true;document.body.classList.add('faction-out');
+    const reveal=()=>{faction.classList.add('reveal');};
+    const finish=()=>{faction.classList.add('active');faction.inert=false;phase='faction';factionTitle.focus({preventScroll:true});};
+    if(reduced.matches){reveal();finish();}else{viewTimer=setTimeout(reveal,850);viewTimer2=setTimeout(finish,2250);}
+  }
+  function backToFiles(){
+    if(phase!=='faction')return;phase='faction-closing';faction.inert=true;faction.classList.remove('active','reveal');document.body.classList.remove('faction-out');
+    const finish=()=>{faction.classList.remove('prepared');caseStage.inert=false;phase='main';if(selected)selected.focus({preventScroll:true});selected=null;};
+    if(reduced.matches)finish();else viewTimer=setTimeout(finish,1700);
+  }
+  document.querySelectorAll('.file-btn').forEach(btn=>btn.addEventListener('click',()=>openFaction(btn)));
+  factionBack.addEventListener('click',backToFiles);
+  rosterOpen.addEventListener('click',()=>{if(phase!=='faction')return;document.querySelector('#rosterTitle').textContent=rosterOpen.textContent;rosterDialog.showModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase==='faction'&&!rosterDialog.open)backToFiles();});
+
+  // Add the final story here. Plain text supports paragraphs and line breaks.
+  // No unapproved worldbuilding has been inserted.
+  const loreRecords={
+    world:{text:''},
+    mafia:{title:'THE BLACK CROWN',subtitle:'블랙 크라운 · Black Crown Hotel',index:'01',text:''},
+    detective:{title:'HOLLOWAY DETECTIVE AGENCY',subtitle:'할로웨이 탐정 사무소',index:'02',text:''},
+    police:{title:'ASHPORT CONSTABULARY',subtitle:'애쉬포트 경찰대',index:'03',text:''}
+  };
+  const q=id=>document.getElementById(id),world=q('world'),worldOpen=q('worldOpen'),worldBack=q('worldBack'),worldMenu=q('worldMenu'),mapWrap=q('mapWrap'),worldReader=q('worldReader'),worldSheet=q('worldSheet');
+  let worldTimer=0,worldTimer2=0,lastHotspot=null;
+  function fillLore(el,value){el.textContent=value.trim()||'아직 등록된 설정이 없습니다. 이곳에 세계관 기록이 추가될 예정입니다.';el.classList.toggle('placeholder',!value.trim());}
+  fillLore(q('worldText'),loreRecords.world.text);
+  function worldView(next,focus=true){
+    world.dataset.view=next;
+    worldMenu.inert=next!=='menu';mapWrap.inert=next!=='map';worldReader.inert=next!=='reader';worldSheet.inert=next!=='sheet';
+    worldBack.textContent=next==='menu'?'← BACK TO FILES':next==='sheet'?'← BACK TO MAP':'← BACK TO ARCHIVE';
+    if(next==='reader')q('readerScroll').scrollTop=0;
+    if(next==='sheet')q('sheetScroll').scrollTop=0;
+    if(focus){const target=next==='menu'?q('worldTitle'):next==='reader'?q('readerTitle'):next==='sheet'?q('sheetTitle'):(lastHotspot||q('mapGuide'));target.focus({preventScroll:true});}
+  }
+  function resetWorld(){clearTimeout(worldTimer);clearTimeout(worldTimer2);world.classList.remove('active','reveal','prepared');world.inert=true;worldView('menu',false);caseStage.inert=false;document.body.classList.remove('faction-out');lastHotspot=null;document.querySelectorAll('.map-hotspot').forEach(b=>b.classList.remove('marked'));}
+  function openWorld(){if(phase!=='main')return;phase='world-opening';lastHotspot=null;worldView('menu',false);world.classList.add('prepared');caseStage.inert=true;document.body.classList.add('faction-out');const reveal=()=>world.classList.add('reveal');const finish=()=>{world.classList.add('active');world.inert=false;phase='world';q('worldTitle').focus({preventScroll:true});};if(reduced.matches){reveal();finish();}else{worldTimer=setTimeout(reveal,850);worldTimer2=setTimeout(finish,1750);}}
+  function closeWorld(){if(phase!=='world')return;phase='world-closing';world.inert=true;world.classList.remove('active','reveal');document.body.classList.remove('faction-out');const done=()=>{resetWorld();phase='main';worldOpen.focus({preventScroll:true});};if(reduced.matches)done();else worldTimer=setTimeout(done,1700);}
+  function worldGoBack(){if(phase!=='world')return;const v=world.dataset.view;if(v==='sheet'){document.querySelectorAll('.map-hotspot').forEach(b=>b.classList.remove('marked'));worldView('map');}else if(v==='menu')closeWorld();else worldView('menu');}
+  worldOpen.addEventListener('click',openWorld);worldBack.addEventListener('click',worldGoBack);
+  q('readWorld').addEventListener('click',()=>{if(phase==='world')worldView('reader');});q('readFactions').addEventListener('click',()=>{if(phase==='world'){lastHotspot=null;worldView('map');}});
+  document.querySelectorAll('.map-hotspot').forEach(btn=>btn.addEventListener('click',()=>{if(phase!=='world'||world.dataset.view!=='map')return;lastHotspot=btn;btn.classList.add('marked');const record=loreRecords[btn.dataset.lore];q('sheetTitle').textContent=record.title;q('sheetSubtitle').textContent=record.subtitle;q('sheetIndex').textContent='FACTION RECORD / '+record.index;fillLore(q('sheetText'),record.text);worldView('sheet');}));
+  q('sheetClose').addEventListener('click',worldGoBack);
+  q('rosterClose').addEventListener('click',()=>{if(rosterDialog.open)rosterDialog.close();});
+  rosterDialog.addEventListener('close',()=>{if(phase==='faction')rosterOpen.focus({preventScroll:true});});
+  rosterDialog.addEventListener('cancel',e=>{e.preventDefault();if(rosterDialog.open)rosterDialog.close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase==='world'){e.preventDefault();worldGoBack();}});
+
   sync();time();
 })();
 </script>
