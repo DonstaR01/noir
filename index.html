@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15100f">
+<title>SIN &amp; ORDER — DonstaR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--gold:#b99a68;--gold-2:#dbc08b;--paper:#e9dcc5;--paper-2:#d8ccb5;--ink:#2f241d;--muted:#958777;--line:rgba(185,154,104,.34);--serif:Georgia,'Times New Roman',serif;--mono:'Courier New',monospace;--shadow:0 18px 42px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0d0e10;color:var(--paper)}body{font-family:Arial,'Malgun Gothic',sans-serif;overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f2d39a;outline-offset:4px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.mono{font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+
+/* INTRO */
+.intro{position:fixed;inset:0;z-index:20;overflow:hidden;isolation:isolate}.leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;will-change:transform;transition:transform 2.55s cubic-bezier(.77,0,.18,1);transition-delay:.3s}.leaf.left{left:0;box-shadow:9px 0 30px #0008;z-index:2}.leaf.right{right:0;box-shadow:-9px 0 30px #0008;z-index:1}.leaf.left:after,.leaf.right:after{content:'';position:absolute;top:0;bottom:0;width:1px;background:#d2b68133}.leaf.left:after{right:0}.leaf.right:after{left:0}.intro.open .left{transform:translateX(-101%)}.intro.open .right{transform:translateX(101%)}
+.art{position:absolute;top:0;bottom:0;width:100vw;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#302321 0%,#211918 35%,#130f10 76%,#100c0d 100%);display:flex;justify-content:center;text-align:center;isolation:isolate}.left .art{left:0}.right .art{right:0}.art:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;background:repeating-linear-gradient(90deg,transparent 0%,#0004 2.3%,#b8977510 3.3%,#0001 5%,transparent 7%),radial-gradient(ellipse at 50% 45%,transparent 30%,#0009 100%)}.art:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:soft-light}.frame{position:absolute;inset:24px;border:1px solid var(--line);pointer-events:none}.frame:before{content:'';position:absolute;inset:6px;border:1px solid #b99a681c}.corner{position:absolute;width:34px;height:34px;border-color:#b99a68a0;border-style:solid;border-width:0}.tl{left:-1px;top:-1px;border-top-width:2px;border-left-width:2px}.tr{right:-1px;top:-1px;border-top-width:2px;border-right-width:2px}.bl{left:-1px;bottom:-1px;border-bottom-width:2px;border-left-width:2px}.br{right:-1px;bottom:-1px;border-bottom-width:2px;border-right-width:2px}.topmark{position:absolute;top:49px;left:0;right:0;color:var(--gold);font-size:10px;letter-spacing:.26em}.indexmark{position:absolute;left:49px;bottom:47px;color:#917b5e;font-size:10px}.edition{position:absolute;right:49px;bottom:47px;color:#917b5e;font-size:10px}.introcopy{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);width:min(90%,920px)}.emblem{width:76px;height:76px;margin:0 auto 23px;color:var(--gold)}.kicker{color:var(--gold);font-size:10px;letter-spacing:.35em}.wordmark{font:400 clamp(62px,10.1vw,154px)/.85 var(--serif);letter-spacing:-.065em;color:#ecdfc8;margin:20px 0 25px;white-space:nowrap;text-shadow:0 4px 25px #0008}.wordmark i{color:#bc9b66;font-size:.66em;font-weight:400;letter-spacing:-.09em;display:inline-block;vertical-align:.10em;margin:0 .035em}.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 19px;width:min(380px,75%);color:var(--gold)}.rule:before,.rule:after{content:'';height:1px;background:linear-gradient(90deg,transparent,#b99a6880);flex:1}.rule:after{transform:rotate(180deg)}.rule span{font-size:12px}.tagline{font-family:var(--serif);font-size:clamp(15px,2.15vw,23px);font-style:italic;letter-spacing:.035em;color:#c8b69e;margin:0 0 12px}.korean{color:#a99b8c;font-size:12px;letter-spacing:.12em;word-break:keep-all;margin:0}.controls{position:absolute;z-index:3;left:50%;top:73%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:13px;width:min(88%,390px);transition:opacity .25s,filter .25s}.intro.open .controls{opacity:0;filter:blur(3px);pointer-events:none}.enter{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;width:276px;background:#b99a68;color:#171310;border:1px solid #d5b985;outline:1px solid #b99a6855;outline-offset:4px;font:700 11px var(--mono);letter-spacing:.15em;transition:background .2s,outline-offset .2s,box-shadow .2s}.enter:hover{background:#e0c498;outline-offset:6px;box-shadow:0 0 28px #d5ae6930}.enter svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}.silent{background:none;border:0;border-bottom:1px solid #b99a6850;padding:5px;color:#b6a38b;font:11px var(--mono);letter-spacing:.09em}.silent:hover{color:#f2d39a}.hint{font-size:10px;color:#8f8274;letter-spacing:.06em;margin:1px 0 0;text-align:center}.bottommark{position:absolute;left:50%;bottom:45px;transform:translateX(-50%);color:#917b5e;font-size:10px;white-space:nowrap}.bottommark b{font-weight:400;color:#b99a68}.audioerror:empty{display:none}.audioerror{color:#e5c3a0;font-size:11px;max-width:340px;line-height:1.5}
+
+/* MAIN DESK */
+.main{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;background:linear-gradient(180deg,#29201d 0%,#1b1512 100%)}
+.desk{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,220,170,.05),transparent 28%),radial-gradient(circle at 80% 12%,rgba(255,220,170,.045),transparent 25%),linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.32)),repeating-linear-gradient(90deg,#4b3426 0 56px,#52392b 56px 112px,#442f24 112px 164px,#52392b 164px 220px);filter:saturate(.86) brightness(.92)}
+.desk:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 120px,rgba(255,255,255,.02) 120px 121px),radial-gradient(circle at 50% 50%,transparent 0 48%,rgba(0,0,0,.14) 82%);mix-blend-mode:soft-light;opacity:.5}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 35%,rgba(0,0,0,.38) 100%)}
+.desktop-header{position:absolute;top:18px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;color:#cfb894;pointer-events:none;z-index:2}.desktop-header .mono{font-size:10px;color:#c2aa82}
+.case-stage{position:relative;min-height:100vh;display:flex;align-items:center;padding:72px 6vw 110px;z-index:1}
+.casefile{position:relative;width:min(880px,92vw);margin-left:max(0px,4vw);background:linear-gradient(180deg,#b88957,#9f7246 60%,#8d633d 100%);border-radius:10px 10px 14px 14px;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset;transform:translateX(-90px) scale(.985);opacity:0;transition:transform 1.05s cubic-bezier(.2,.86,.22,1),opacity .9s ease;transition-delay:.5s}
+
+.folder-tab{position:absolute;top:-24px;left:34px;height:38px;min-width:240px;padding:0 18px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#cf9d67,#b88553);display:flex;align-items:center;justify-content:flex-start;box-shadow:0 -1px 0 rgba(255,255,255,.06) inset,0 1px 0 rgba(0,0,0,.16)}.folder-tab span{font:700 11px var(--mono);letter-spacing:.16em;color:#3a2517}
+.folder{position:relative;padding:52px 28px 28px;background:linear-gradient(180deg,#b27f50 0%,#9e6f43 100%);border-radius:10px 10px 14px 14px;overflow:hidden}
+.folder:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 20%,transparent 80%,rgba(0,0,0,.08)),repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.014) 14px 18px);opacity:.75;pointer-events:none}
+.top-secret{position:absolute;top:18px;right:24px;transform:rotate(-8deg);border:3px double rgba(125,21,21,.68);color:#7d1515;padding:8px 14px;font:700 22px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,240,240,.06);box-shadow:0 0 0 2px rgba(125,21,21,.09) inset;opacity:.85}
+.file-meta{display:flex;justify-content:space-between;gap:18px;margin:2px 0 16px;padding-bottom:13px;border-bottom:1px dashed rgba(58,37,23,.35);color:#4c3423}.file-meta strong{font:700 13px var(--mono);letter-spacing:.16em}.file-meta span{font-size:12px;color:#634833}
+.paper{position:relative;background:linear-gradient(180deg,#ece0c8,#e3d5bc);border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,.18),0 0 0 1px rgba(70,40,20,.12) inset;padding:26px 22px 22px;overflow:hidden}
+.paper:before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,#d9ccb5 0 24px,#e9ddc5 24px 48px);border-bottom:1px solid rgba(54,34,20,.15)}
+.paper:after{content:none}
+.paper-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:18px;color:var(--ink)}.paper-head h1{margin:0;font:400 clamp(26px,3vw,40px)/1 var(--serif);letter-spacing:.02em;color:#2b1f19}.paper-head p{margin:5px 0 0;color:#65584a;font-size:13px}.paper-note{text-align:right;font-size:11px;color:#6c5f50;line-height:1.6}
+.file-list{display:grid;gap:14px}
+.file-btn{position:relative;display:grid;grid-template-columns:88px 1fr 26px;align-items:center;gap:14px;width:100%;padding:22px 20px 22px 18px;border:0;border-radius:3px;background:linear-gradient(180deg,#f3e8d0,#e8dbc1);color:#2e241e;text-align:left;box-shadow:0 4px 14px rgba(50,35,20,.08),0 0 0 1px rgba(60,40,26,.12) inset;transition:transform .22s ease,box-shadow .22s ease,background .22s ease;overflow:hidden}
+.file-btn:hover{transform:translateX(8px);box-shadow:0 8px 24px rgba(50,35,20,.14),0 0 0 1px rgba(60,40,26,.16) inset;background:linear-gradient(180deg,#f8edd8,#ecdfc7)}
+.file-btn:before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(180deg,#d6c3a0,#b49a73)}
+.file-no{font:700 28px/1 var(--serif);color:#6b5037;padding-left:16px}.file-copy b{display:block;font:700 20px/1.2 var(--serif);margin-bottom:5px;letter-spacing:.01em}.file-copy span{display:block;color:#635443;font-size:13px;line-height:1.6}.file-arrow{justify-self:end;font-size:28px;color:#7e664d;padding-right:6px}
+.side-note{margin-top:16px;display:flex;justify-content:space-between;gap:12px;color:#6a5c4c;font-size:11px;border-top:1px dashed rgba(54,34,20,.22);padding-top:12px}
+.props{position:absolute;inset:0;pointer-events:none;z-index:0}.prop{position:absolute;opacity:.75;filter:drop-shadow(0 14px 22px rgba(0,0,0,.25))}.photo{right:8vw;top:12vh;width:180px;height:220px;background:linear-gradient(180deg,#d4c7b0,#c1b49d);border:12px solid #efe4ce;transform:rotate(8deg)}.photo:before{content:'';position:absolute;inset:12px;background:radial-gradient(circle at 65% 28%,rgba(236,220,187,.75) 0 12%,transparent 13%),linear-gradient(180deg,#4d5559,#1d2528 45%,#111619 100%)}.photo:after{content:'EVIDENCE';position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font:700 10px var(--mono);letter-spacing:.18em;color:#d9cdb7}
+.note-card{right:14vw;bottom:12vh;width:150px;height:118px;background:#dcccae;transform:rotate(-6deg);padding:12px;border:1px solid rgba(70,45,30,.14);overflow:hidden}.note-card:before{content:'CASE NOTES';display:block;font:700 11px var(--mono);letter-spacing:.16em;color:#433126;margin-bottom:12px}.note-card:after{content:'• all three factions are compromised\A• no witness is innocent\A• access level: restricted';display:block;white-space:pre-line;font-size:10px;line-height:1.5;color:#5d4d3d;max-width:100%;margin-top:10px}
+.glass{left:60vw;top:58vh;width:120px;height:120px;border:10px solid rgba(160,136,110,.65);border-radius:50%;transform:rotate(12deg)}.glass:before{content:'';position:absolute;right:-44px;bottom:-38px;width:64px;height:14px;border-radius:9px;background:rgba(150,123,97,.72);transform:rotate(34deg)}
+
+/* footer audio */
+.mainfoot{position:fixed;left:18px;right:18px;bottom:18px;z-index:3;display:flex;justify-content:space-between;gap:14px;align-items:end;pointer-events:none}
+.player-panel,.replay{pointer-events:auto}.player-panel{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid rgba(222,200,160,.14);background:rgba(15,16,18,.72);backdrop-filter:blur(6px);border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.22)}.play{min-width:40px;height:40px;border-radius:999px;border:1px solid rgba(222,200,160,.24);background:rgba(255,255,255,.02);color:var(--paper)}.play:hover,.replay:hover{border-color:var(--gold)}.track{font-size:11px;white-space:nowrap;line-height:1.5;color:#cbbba2}.track strong{display:block;font-weight:400;color:#f0e4ce;font-size:13px}
+.volume-wrap{display:flex;align-items:center;gap:8px}.volume-btn{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;border:1px solid rgba(222,200,160,.18);background:rgba(255,255,255,.02);color:var(--gold)}.volume-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.volume-slider{width:0;opacity:0;overflow:hidden;transition:width .18s ease,opacity .18s ease}.volume-wrap:hover .volume-slider,.volume-wrap:focus-within .volume-slider{width:88px;opacity:1}.volume-slider input{width:88px;accent-color:var(--gold);cursor:pointer}
+.replay{border:1px solid rgba(222,200,160,.18);background:rgba(15,16,18,.72);color:var(--paper);padding:12px 14px;border-radius:14px}
+#audioStatus{position:absolute;left:18px;bottom:80px;max-width:330px;color:#f0d4b2;font-size:11px;pointer-events:none}
+
+@media (max-width: 900px){.case-stage{padding:82px 4vw 120px}.casefile{width:min(720px,94vw)}.photo,.note-card,.glass{display:none}}
+@media (max-width: 680px){.frame{inset:12px}.topmark{top:32px;font-size:9px}.indexmark,.edition{display:none}.bottommark{bottom:28px;font-size:9px}.introcopy{top:41%;width:91%}.emblem{width:60px;height:60px;margin-bottom:17px}.wordmark{font-size:clamp(45px,12.5vw,76px);margin:20px 0}.kicker{font-size:9px;letter-spacing:.23em}.korean{font-size:10px;letter-spacing:0}.controls{top:70%}.enter{width:240px;min-height:52px}.desktop-header{top:12px;left:14px;right:14px}.case-stage{padding:72px 14px 120px;align-items:flex-start}.casefile{margin:26px auto 0}.folder-tab{left:18px;min-width:190px}.folder{padding:48px 14px 14px}.top-secret{top:12px;right:12px;font-size:16px;padding:6px 10px}.paper{padding:22px 12px 14px}.paper-head{display:block}.paper-note{text-align:left;margin-top:10px}.file-btn{grid-template-columns:64px 1fr 20px;padding:18px 14px 18px 12px}.file-no{font-size:22px;padding-left:10px}.file-copy b{font-size:18px}.file-copy span{font-size:12px}.mainfoot{left:10px;right:10px;bottom:10px;align-items:stretch;flex-direction:column}.player-panel{width:100%;justify-content:space-between}.replay{align-self:flex-end}.track{white-space:normal}.volume-wrap:hover .volume-slider,.volume-wrap:focus-within .volume-slider{width:72px}.volume-slider input{width:72px}}
+@media(prefers-reduced-motion:reduce){.leaf,.controls,.casefile,.file-btn,.volume-slider{transition:none!important}.intro.open .leaf{visibility:hidden}}
+
+/* Staged entrance: the desk is revealed only after the curtain clears. */
+.main{background:#100d0c}
+.desk,.props,.vignette{opacity:0;transform:translateY(32px) scale(1.035);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.65,.25,1);transition-delay:0s}
+.desk,.vignette{inset:-40px}
+.desk-ready .desk,.desk-ready .props,.desk-ready .vignette{opacity:1;transform:translateY(0) scale(1)}
+.desktop-header,.mainfoot{opacity:0;transition:opacity .55s ease;visibility:hidden}
+.files-ready .desktop-header,.files-ready .mainfoot{opacity:1;visibility:visible}
+.casefile{transform:translate3d(-125vw,0,0) rotate(-2deg);opacity:0;transition:transform 1.65s cubic-bezier(.16,.78,.22,1),opacity .65s ease;transition-delay:0s;will-change:transform,opacity}
+.files-ready .casefile{transform:translate3d(0,0,0) rotate(0);opacity:1}
+body:not(.files-ready) .casefile{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.desk,.props,.vignette,.desktop-header,.mainfoot,.casefile{transition:none!important}}
+
+
+/* v0.07 — Korean / English typography */
+:root{--kr:'Pretendard Variable',Pretendard,'Malgun Gothic',Arial,sans-serif;--en:'Special Elite','Courier New',var(--kr);--serif:var(--en);--mono:var(--en)}
+body{font-family:var(--en),var(--kr)}
+.korean,.hint,.paper-head h1,.paper-head p,.file-copy,.file-copy b,.replay,.audioerror,.file-meta div:first-child span{font-family:var(--kr)}
+.paper-head h1{font-size:clamp(23px,2.1vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.045em;word-break:keep-all}
+.paper-head>div:first-child{min-width:0}
+.paper-head .paper-note{flex-shrink:0;letter-spacing:.1em}
+.file-copy b{font-weight:650;letter-spacing:-.025em;line-height:1.35}
+.file-copy span,.paper-head p{word-break:keep-all;line-height:1.6}
+.wordmark{font-size:clamp(55px,9vw,132px);letter-spacing:-.075em;line-height:1.05}
+.wordmark i,.tagline{font-style:normal}
+.top-secret,.file-no,.folder-tab span,.file-meta strong,.enter,.photo:after,.note-card:before{font-weight:400}
+.top-secret{letter-spacing:.055em}
+.track strong{font-weight:400}
+@media(max-width:680px){.wordmark{font-size:clamp(32px,10.5vw,70px)}.paper-head h1{font-size:24px}.file-copy b{font-size:18px}.paper-head .paper-note{letter-spacing:.08em}}
+</style>
+</head>
+<body>
+<main id="main" class="main" inert>
+  <div class="desk" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="props" aria-hidden="true">
+    <div class="prop photo"></div>
+    <div class="prop note-card"></div>
+    
+  </div>
+  <header class="desktop-header">
+    <span class="mono">Restricted Archive / Private Preview</span>
+    <span class="mono">DonstaR Original Universe</span>
+  </header>
+  <section class="case-stage">
+    <article class="casefile" aria-labelledby="mainTitle">
+      <div class="folder-tab"><span>CLASSIFIED CASE FILES / INDEX 001</span></div>
+      <div class="folder">
+        <div class="top-secret">Top Secret</div>
+        <div class="file-meta">
+          <div><strong>CASE FILE INDEX</strong><br><span>도시의 세 주요 세력 기록 열람</span></div>
+          <div><strong>LOCATION</strong><br><span>Unnamed Noir City · Restricted Desk Archive</span></div>
+        </div>
+        <div class="paper">
+          <div class="paper-head">
+            <div>
+              <h1 id="mainTitle" tabindex="-1">열람할 사건 파일을 선택하십시오.</h1>
+              <p>커튼 뒤편의 기록 보관 책상. 각 파일은 하나의 세력과 연결됩니다.</p>
+            </div>
+            <div class="paper-note mono">ACCESS LEVEL · INTERNAL<br>AUTHORIZED REVIEW ONLY</div>
+          </div>
+
+          <div class="file-list" role="list" aria-label="세력 선택">
+            <button class="file-btn" type="button" data-file="mafia">
+              <span class="file-no">01</span>
+              <span class="file-copy"><b>마피아 파일 열람</b><span>조직의 계보, 규율, 밀거래 기록, 간부 인물관계망.</span></span>
+              <span class="file-arrow">›</span>
+            </button>
+            <button class="file-btn" type="button" data-file="detective">
+              <span class="file-no">02</span>
+              <span class="file-copy"><b>탐정 파일 열람</b><span>의뢰 기록, 미제 사건, 사설 조사 보고서, 정보상 네트워크.</span></span>
+              <span class="file-arrow">›</span>
+            </button>
+            <button class="file-btn" type="button" data-file="police">
+              <span class="file-no">03</span>
+              <span class="file-copy"><b>경찰 파일 열람</b><span>수사 자료, 체포 기록, 내부 부패 의혹, 특수반 문서 보관.</span></span>
+              <span class="file-arrow">›</span>
+            </button>
+          </div>
+
+          <div class="side-note mono">
+            <span>All entries are currently preview nodes.</span>
+            <span>Click interaction prepared for next step.</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="mainfoot">
+    <div class="player-panel">
+      <button id="play" class="play" aria-label="음악 재생">▶</button>
+      <div class="track"><strong>Creo — Flow</strong><span id="time">00:00 / --:--</span></div>
+      <div class="volume-wrap">
+        <button type="button" class="volume-btn" aria-label="음량 조절">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l5-4v12l-5-4H3z"></path><path d="M15 9q4 3 0 6"></path><path d="M18 7q6 5 0 10"></path></svg>
+        </button>
+        <label class="sr-only" for="volume">음량</label>
+        <span class="volume-slider"><input id="volume" type="range" min="0" max="100" value="45" aria-label="음량"></span>
+      </div>
+    </div>
+    <button class="replay" id="replay">↺ 인트로 다시 보기</button>
+    <span id="audioStatus" class="audioerror" role="status"></span>
+  </footer>
+</main>
+
+<section id="intro" class="intro" aria-label="입장 화면">
+  <div class="leaf left" aria-hidden="true"><div class="art"><div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div><div class="topmark mono">A DonstaR Original Universe</div><div class="introcopy"><svg class="emblem" viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true"><path d="M40 3 76 40 40 77 4 40Z" stroke-width=".7"/><path d="M40 9 70 40 40 71 10 40Z" stroke-width=".5" opacity=".5"/><path d="M40 20V58M26 57H54M25 29H55M25 29 15 47H35L25 29ZM55 29 45 47H65L55 29Z" stroke-width="1.2"/><path d="M36 22H44M37 61H43" stroke-width="1.2"/><circle cx="40" cy="29" r="2.5" fill="currentColor"/></svg><div class="kicker mono">A city of secrets · An age of sin</div><div class="wordmark">SIN <i>&amp;</i> ORDER</div><div class="rule"><span>◆</span></div><p class="tagline">In this city, no one is truly innocent.</p><p class="korean">이 도시에서, 누구도 완전히 결백하지 않다.</p></div><div class="indexmark mono">Case file / 001</div><div class="edition mono">Private preview</div><div class="bottommark mono">Est. 2026 &nbsp; · &nbsp; <b>DonstaR</b></div></div></div>
+  <div class="leaf right" aria-hidden="true"><div class="art"><div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div><div class="topmark mono">A DonstaR Original Universe</div><div class="introcopy"><svg class="emblem" viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true"><path d="M40 3 76 40 40 77 4 40Z" stroke-width=".7"/><path d="M40 9 70 40 40 71 10 40Z" stroke-width=".5" opacity=".5"/><path d="M40 20V58M26 57H54M25 29H55M25 29 15 47H35L25 29ZM55 29 45 47H65L55 29Z" stroke-width="1.2"/><path d="M36 22H44M37 61H43" stroke-width="1.2"/><circle cx="40" cy="29" r="2.5" fill="currentColor"/></svg><div class="kicker mono">A city of secrets · An age of sin</div><div class="wordmark">SIN <i>&amp;</i> ORDER</div><div class="rule"><span>◆</span></div><p class="tagline">In this city, no one is truly innocent.</p><p class="korean">이 도시에서, 누구도 완전히 결백하지 않다.</p></div><div class="indexmark mono">Case file / 001</div><div class="edition mono">Private preview</div><div class="bottommark mono">Est. 2026 &nbsp; · &nbsp; <b>DonstaR</b></div></div></div>
+  <div class="controls"><h1 class="sr-only">SIN &amp; ORDER — DonstaR</h1><button id="sound" class="enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 9q4 3 0 6m3-9q7 6 0 12"/></svg>ENTER WITH SOUND</button><button id="silent" class="silent">Enter without sound</button><p class="hint">Headphones recommended · 음악과 함께 입장하기</p><span id="introStatus" role="status" class="audioerror"></span></div>
+</section>
+
+<audio id="bgm" preload="auto" loop src="assets/flow.mp3"></audio>
+<script>
+(()=>{
+  const intro=document.querySelector('#intro'),main=document.querySelector('#main'),audio=document.querySelector('#bgm'),play=document.querySelector('#play'),volume=document.querySelector('#volume'),sound=document.querySelector('#sound'),silent=document.querySelector('#silent'),status=document.querySelector('#audioStatus'),introStatus=document.querySelector('#introStatus'),replay=document.querySelector('#replay');
+  let phase='intro',timer=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  try{const saved=localStorage.getItem('donstar_noir_volume');if(saved!==null)volume.value=saved;}catch(e){}
+  audio.volume=Number(volume.value)/100;
+  function sync(){play.textContent=audio.paused?'▶':'❚❚';play.setAttribute('aria-label',audio.paused?'음악 재생':'음악 일시정지');}
+  function start(){status.textContent='';introStatus.textContent='';try{const p=audio.play();if(p)p.catch(()=>{const msg='음악 재생에 실패했습니다. 재생 버튼을 다시 눌러 주세요.';status.textContent=msg;introStatus.textContent=msg;sync();});}catch(e){status.textContent='음악을 재생할 수 없습니다.';introStatus.textContent=status.textContent;}}
+  function enter(withSound){
+    if(phase!=='intro')return;
+    phase='opening';if(withSound)start();else audio.pause();
+    sound.disabled=true;silent.disabled=true;
+    const body=document.body;
+    const finish=()=>{phase='main';main.inert=false;document.querySelector('#mainTitle').focus({preventScroll:true});};
+    const showFile=()=>{phase='file';body.classList.add('files-ready');if(reduced.matches)finish();else timer=setTimeout(finish,1700);};
+    const showDesk=()=>{intro.hidden=true;intro.classList.remove('open');phase='desk';body.classList.add('desk-ready');if(reduced.matches)showFile();else timer=setTimeout(showFile,1000);};
+    intro.classList.add('open');
+    if(reduced.matches)showDesk();else timer=setTimeout(showDesk,2900);
+  }
+  sound.addEventListener('click',()=>enter(true));
+  silent.addEventListener('click',()=>enter(false));
+  play.addEventListener('click',()=>audio.paused?start():audio.pause());
+  volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;try{localStorage.setItem('donstar_noir_volume', volume.value);}catch(e){}});
+  for(const evt of ['play','pause','ended'])audio.addEventListener(evt,sync);
+  const fmt=s=>Number.isFinite(s)?String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'):'--:--';
+  function time(){document.querySelector('#time').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}
+  audio.addEventListener('loadedmetadata',time);audio.addEventListener('timeupdate',time);
+  replay.addEventListener('click',()=>{clearTimeout(timer);audio.pause();audio.currentTime=0;status.textContent='';introStatus.textContent='';main.inert=true;document.body.classList.remove('entered','desk-ready','files-ready');intro.classList.remove('open');intro.hidden=false;sound.disabled=false;silent.disabled=false;phase='intro';sound.focus({preventScroll:true});});
+  document.querySelectorAll('.file-btn').forEach(btn=>btn.addEventListener('click',()=>{const map={mafia:'마피아 파일', detective:'탐정 파일', police:'경찰 파일'};const which=map[btn.dataset.file]||'선택한 파일';status.textContent=`${which} 열람 화면은 다음 단계에서 연결할 수 있어.`;setTimeout(()=>{if(status.textContent.includes(which))status.textContent='';},3200);}));
+  sync();time();
+})();
+</script>
+</body>
+</html>
