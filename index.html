@@ -295,6 +295,79 @@ html:has(#rosterDialog[open]),body:has(#rosterDialog[open]){overflow:hidden;over
 [data-kind=mafia] .r-decor .prop-wine{width:clamp(45px,14vw,65px);right:-4%;top:0}
 }
 
+
+/* v0.14 — Black Crown portraits. Original images stay intact; responsive cover crops. */
+.r-stage.mafia .r-portrait.has-image img{object-position:var(--image-pos,50% 20%)}
+.r-stage.mafia .r-card:after{background:linear-gradient(0deg,rgba(54,20,35,.91) 0%,rgba(100,42,60,.48) 18%,rgba(104,44,65,.14) 37%,transparent 55%)}
+.r-dossier-frame[data-kind="mafia"] .r-detail-visual .r-portrait.has-image{aspect-ratio:13/19}
+.r-dossier-frame[data-kind="mafia"] .r-detail-visual .r-portrait.has-image img{object-fit:contain;object-position:center}
+@media(max-width:680px),(hover:none) and (pointer:coarse) and (max-height:680px){
+ .r-stage.mafia .r-portrait{right:33%}
+ .r-stage.mafia .r-portrait.has-image{mask-image:linear-gradient(90deg,#000 0%,#000 76%,transparent 100%)}
+ .r-stage.mafia .r-mafia-slot .r-caption{left:57%}
+ .r-stage.mafia .r-portrait.has-image img{object-position:var(--image-mobile,var(--image-pos,50% 20%))}
+ .r-stage.mafia .r-card:after{background:linear-gradient(90deg,transparent 36%,rgba(29,12,23,.50) 65%,rgba(25,10,20,.96) 100%),linear-gradient(0deg,rgba(86,34,52,.68),rgba(113,47,68,.16) 25%,transparent 49%)}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .r-stage.mafia .r-portrait{right:0}
+ .r-stage.mafia .r-portrait.has-image{mask-image:none}
+ .r-stage.mafia .r-mafia-slot .r-caption{left:13px}
+ .r-stage.mafia .r-portrait.has-image img{object-position:var(--image-landscape,var(--image-pos,50% 20%))}
+ .r-stage.mafia .r-card:after{background:linear-gradient(0deg,rgba(54,20,35,.94),rgba(100,42,60,.47) 23%,rgba(104,44,65,.12) 40%,transparent 58%)}
+ .r-stage.mafia .r-caption{gap:3px;bottom:4%}
+}
+
+/* v0.15 — larger Holloway photographs and Ashport identity portraits */
+.r-stage.detective{width:min(94%,1240px);height:96%;padding:1% 3%;gap:clamp(10px,2.5vw,32px)}
+.r-photo-wrap{width:100%;height:84%;max-width:calc((100dvh - 160px)*.66);justify-self:center}
+.r-photo-wrap:nth-child(2){translate:0 -3%}.r-photo-wrap:nth-child(3){translate:0 3%}
+.r-photo-wrap .r-card{height:100%;max-height:100%;padding:3.5% 3.5% 2%;grid-template-rows:minmax(0,1fr) auto;gap:0}
+.r-photo-wrap .r-portrait{aspect-ratio:auto;height:100%;width:100%}
+.r-photo-wrap .r-caption{padding:8px 0 3px;gap:3px}
+.r-stage.police{width:min(94%,1240px);height:100%;padding:0 2.5%;gap:clamp(12px,3vw,44px)}
+.r-strap{height:clamp(24px,11%,85px)}
+.r-clip{height:19px}
+.r-hang .r-card{height:83%;max-height:83%;max-width:340px;width:100%;padding:3.5%;gap:5px}
+.r-hang .r-portrait{width:100%;height:100%;aspect-ratio:auto;margin:0}
+.r-hang .r-caption{gap:3px;padding:3px 0 0}
+.r-stage.detective .r-portrait:after,.r-stage.police .r-portrait:after{content:'';position:absolute;inset:0;pointer-events:none}
+.r-stage.detective .r-portrait:after{background:linear-gradient(0deg,rgba(168,118,40,.51),rgba(202,158,74,.23) 17%,rgba(215,175,90,.07) 34%,transparent 52%)}
+.r-stage.police .r-portrait:after{background:linear-gradient(0deg,rgba(14,36,77,.78),rgba(27,61,115,.35) 19%,rgba(40,80,139,.09) 36%,transparent 54%)}
+.r-dossier-frame[data-kind=detective] .r-detail-visual .r-portrait.has-image,.r-dossier-frame[data-kind=police] .r-detail-visual .r-portrait.has-image{aspect-ratio:13/19}
+.r-dossier-frame[data-kind=detective] .r-detail-visual .r-portrait.has-image img,.r-dossier-frame[data-kind=police] .r-detail-visual .r-portrait.has-image img{object-fit:contain;object-position:center}
+@media(max-width:680px) and (orientation:portrait){
+ .r-stage.detective{width:96%;height:98%;padding:1% 2%;gap:2%}
+ .r-photo-wrap{width:94%;height:30%;max-width:none;--tilt:-3deg;translate:0!important}
+ .r-photo-wrap:nth-child(2){--tilt:2.5deg}.r-photo-wrap:nth-child(3){--tilt:-2deg}
+ .r-photo-wrap .r-card{grid-template-columns:minmax(0,60%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:2%;gap:5px}
+ .r-photo-wrap .r-caption{padding:0;gap:3px}
+ .r-stage.police{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));width:96%;height:99%;padding:0 2%;gap:3px;align-items:stretch;overflow:hidden}
+ .r-hang{min-height:0;height:100%;width:100%;--tilt:0deg;animation-name:r-fall-portrait}
+ .r-hang:nth-child(2),.r-hang:nth-child(3){--tilt:0deg}
+ .r-strap{width:9%;height:clamp(7px,8%,16px);min-height:0}
+ .r-clip{width:12%;height:8px;border-width:1px;border-radius:2px}.r-clip:after{height:2px;bottom:1px}
+ .r-hang .r-card{width:98%;max-width:none;height:auto;max-height:none;flex:1;min-height:0;padding:2%;display:grid;grid-template-columns:minmax(0,59%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:3px 6px;border-radius:5px}
+ .r-hang .r-portrait{grid-column:1;grid-row:1/3;height:100%;width:100%;margin:0}
+ .r-hang .r-idhead{grid-column:2;grid-row:1;padding:4px 2px;font-size:7px}
+ .r-hang .r-caption{grid-column:2;grid-row:2;align-content:center;padding:0;gap:3px}
+ .r-hang .r-name{font-size:clamp(12px,3.7vw,18px)}
+ .r-stage.detective .r-portrait img,.r-stage.police .r-portrait img{object-position:var(--image-mobile,var(--image-pos,50% 20%))}
+ .r-dossier-frame[data-kind=detective] .r-detail-visual .r-portrait,.r-dossier-frame[data-kind=police] .r-detail-visual .r-portrait{width:min(84%,320px)}
+}
+@keyframes r-fall-portrait{0%{transform:translateY(-110dvh) rotate(4deg);animation-timing-function:cubic-bezier(.55,.05,.9,.5)}31%{transform:translateY(2%) rotate(-3deg);animation-timing-function:ease-out}42%{transform:translateY(-1.2%) rotate(2deg)}55%{transform:translateY(0) rotate(-1.5deg)}71%{transform:rotate(1deg)}86%{transform:rotate(-.6deg)}100%{transform:rotate(var(--tilt))}}
+@media(orientation:landscape) and (max-height:500px){
+ .r-stage.detective{width:94%;height:98%;padding:0 3%;gap:4%}
+ .r-photo-wrap{height:93%;max-width:none;translate:0!important;--tilt:-3deg}
+ .r-photo-wrap:nth-child(2){--tilt:2deg}.r-photo-wrap:nth-child(3){--tilt:-2deg}
+ .r-photo-wrap .r-card{padding:2.5%;gap:2px}
+ .r-photo-wrap .r-caption{padding:2px 0;gap:1px}
+ .r-stage.police{width:90%;height:100%;padding:0 3%;gap:4%}
+ .r-strap{height:9%}.r-clip{height:10px}
+ .r-hang .r-card{height:85%;max-height:85%;padding:2.5%;gap:2px}
+ .r-hang .r-caption{padding:0;gap:1px}.r-hang .r-hint{padding-top:1px}
+ .r-stage.detective .r-portrait img,.r-stage.police .r-portrait img{object-position:var(--image-landscape,var(--image-pos,50% 20%))}
+}
+
 </style>
 </head>
 <body>
@@ -462,7 +535,7 @@ html:has(#rosterDialog[open]),body:has(#rosterDialog[open]){overflow:hidden;over
   function resetFaction(){clearTimeout(viewTimer);clearTimeout(viewTimer2);if(rosterDialog.open)rosterDialog.close();faction.classList.remove('active','reveal','prepared');faction.inert=true;caseStage.inert=false;document.body.classList.remove('faction-out');selected=null;}
   function openFaction(btn){
     if(phase!=='main')return;
-    selected=btn;phase='faction-opening';const f=factions[btn.dataset.file];
+    selected=btn;phase='faction-opening';const f=factions[btn.dataset.file];rPreloadPersonnel(btn.dataset.file);
     faction.dataset.kind=btn.dataset.file;factionImage.src=f.image;factionTitle.textContent=f.title;rosterOpen.textContent=f.button;document.querySelector('#factionKicker').textContent='ASHPORT / CLASSIFIED ARCHIVE / '+f.number;
     faction.classList.add('prepared');caseStage.inert=true;document.body.classList.add('faction-out');
     const reveal=()=>{faction.classList.add('reveal');};
@@ -480,19 +553,19 @@ html:has(#rosterDialog[open]),body:has(#rosterDialog[open]){overflow:hidden;over
   // Put photos in assets/characters/ using the listed names. portrait may be a different image.
   const personnel = {
     mafia: [
-      {name:'', role:'', image:'assets/characters/mafia-01.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'},
-      {name:'', role:'', image:'assets/characters/mafia-02.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'},
-      {name:'', role:'', image:'assets/characters/mafia-03.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'}
+      {name:'', role:'', image:'assets/characters/mafia-01.webp', portrait:'assets/characters/mafia-01-portrait.webp', age:'', specialty:'', bio:'', position:'51% 17%', mobilePosition:'51% 25%', landscapePosition:'51% 18%'},
+      {name:'', role:'', image:'assets/characters/mafia-02.webp', portrait:'assets/characters/mafia-02-portrait.webp', age:'', specialty:'', bio:'', position:'63% 20%', mobilePosition:'63% 20%', landscapePosition:'63% 16%'},
+      {name:'', role:'', image:'assets/characters/mafia-03.webp', portrait:'assets/characters/mafia-03-portrait.webp', age:'', specialty:'', bio:'', position:'50% 16%', mobilePosition:'50% 21%', landscapePosition:'50% 13%'}
     ],
     detective: [
-      {name:'', role:'', image:'assets/characters/detective-01.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'},
-      {name:'', role:'', image:'assets/characters/detective-02.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'},
-      {name:'', role:'', image:'assets/characters/detective-03.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'}
+      {name:'', role:'', image:'assets/characters/detective-01.webp', portrait:'assets/characters/detective-01-portrait.webp', age:'', specialty:'', bio:'', position:'50% 10%', mobilePosition:'50% 20%', landscapePosition:'50% 18%'},
+      {name:'', role:'', image:'assets/characters/detective-02.webp', portrait:'assets/characters/detective-02-portrait.webp', age:'', specialty:'', bio:'', position:'51% 7%', mobilePosition:'51% 15%', landscapePosition:'51% 12%'},
+      {name:'', role:'', image:'assets/characters/detective-03.webp', portrait:'assets/characters/detective-03-portrait.webp', age:'', specialty:'', bio:'', position:'50% 10%', mobilePosition:'50% 22%', landscapePosition:'50% 17%'}
     ],
     police: [
-      {name:'', role:'', image:'assets/characters/police-01.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'},
-      {name:'', role:'', image:'assets/characters/police-02.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'},
-      {name:'', role:'', image:'assets/characters/police-03.webp', portrait:'', age:'', specialty:'', bio:'', position:'50% 32%'}
+      {name:'', role:'', image:'assets/characters/police-01.webp', portrait:'assets/characters/police-01-portrait.webp', age:'', specialty:'', bio:'', position:'50% 9%', mobilePosition:'50% 17%', landscapePosition:'50% 15%'},
+      {name:'', role:'', image:'assets/characters/police-02.webp', portrait:'assets/characters/police-02-portrait.webp', age:'', specialty:'', bio:'', position:'50% 8%', mobilePosition:'50% 13%', landscapePosition:'50% 12%'},
+      {name:'', role:'', image:'assets/characters/police-03.webp', portrait:'assets/characters/police-03-portrait.webp', age:'', specialty:'', bio:'', position:'50% 15%', mobilePosition:'50% 25%', landscapePosition:'50% 22%'}
     ]
   };
   const rGet=id=>document.getElementById(id), rStage=rGet('rStage'), rList=rGet('rList'), rDetail=rGet('rDetail'), rDossier=rGet('rDossier'), rTitle=rGet('rosterTitle'), rClose=rGet('rosterClose'), rStatus=rGet('rStatus');
@@ -500,10 +573,12 @@ html:has(#rosterDialog[open]),body:has(#rosterDialog[open]){overflow:hidden;over
   let rKind='mafia',rSelected=-1,rLastCard=null;
   const rMake=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
   const rNo=i=>String(i+1).padStart(2,'0');
+  const rPreloaded=new Map();
+  function rPreloadPersonnel(kind){for(const c of personnel[kind]){if(!rPreloaded.has(c.image)){const img=new Image();img.src=c.image;rPreloaded.set(c.image,img);img.decode().catch(()=>{});}}}
   const rName=(c,i)=>c.name||rThemes[rKind].fallback+' '+rNo(i);
   const rRole=(c,i)=>c.role||(i===0?'LEADER / 미등록':'직책 미등록');
   const rSilhouette=`<svg viewBox="0 0 180 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rSil" x2="0" y2="1"><stop stop-color="#b9aeb5" stop-opacity=".5"/><stop offset="1" stop-color="#1c1d25" stop-opacity=".65"/></linearGradient></defs><path d="M90 24V196M15 110H165" stroke="#ffffff15" stroke-dasharray="3 5"/><circle cx="90" cy="83" r="45" fill="none" stroke="#ffffff17"/><path d="M90 41c-22 0-36 17-36 40 0 20 8 34 21 42v13c-30 8-51 22-57 50l-4 34h152l-4-34c-6-28-27-42-57-50v-13c13-8 21-22 21-42 0-23-14-40-36-40Z" fill="#171921" opacity=".65" stroke="#ffffff24"/><path d="M45 199h90" stroke="#ffffff28"/><text x="90" y="205" text-anchor="middle" fill="#ffffff60" font-size="6" letter-spacing="2">PERSONNEL RECORD</text></svg>`;
-  function rPortrait(c,detail=false){const el=rMake('div','r-portrait');el.style.setProperty('--image-pos',c.position||'50% 32%');el.innerHTML=rSilhouette;el.append(rMake('span','r-missing','PHOTO PENDING'));const url=detail?(c.portrait||c.image):c.image;if(url){const img=new Image();img.alt=c.name||'인물 초상화';img.decoding='async';img.hidden=true;img.addEventListener('load',()=>{img.hidden=false;el.classList.add('has-image')});img.addEventListener('error',()=>{img.hidden=true;if(detail&&c.portrait&&c.image&&img.getAttribute('src')!==c.image){img.src=c.image;}});el.append(img);img.src=url;}return el;}
+  function rPortrait(c,detail=false){const el=rMake('div','r-portrait');el.style.setProperty('--image-pos',c.position||'50% 32%');if(c.mobilePosition)el.style.setProperty('--image-mobile',c.mobilePosition);if(c.landscapePosition)el.style.setProperty('--image-landscape',c.landscapePosition);el.innerHTML=rSilhouette;el.append(rMake('span','r-missing','PHOTO PENDING'));const url=detail?(c.portrait||c.image):c.image;if(url){const img=new Image();img.alt=c.name||'인물 초상화';img.decoding='async';img.hidden=true;img.addEventListener('load',()=>{img.hidden=false;el.classList.add('has-image')});img.addEventListener('error',()=>{img.hidden=true;if(detail&&c.portrait&&c.image&&img.getAttribute('src')!==c.image){img.src=c.image;}});el.append(img);img.src=url;}return el;}
   const rDecorations={
     mafia:`<img class="r-prop edge-a prop-cartridges" src="assets/decor/cartridges.webp" alt="" aria-hidden="true" draggable="false"><img class="r-prop edge-b prop-wine" src="assets/decor/wine.webp" alt="" aria-hidden="true" draggable="false">`,
     detective:`<img class="r-prop edge-a prop-magnifier" src="assets/decor/magnifier.webp" alt="" aria-hidden="true" draggable="false"><img class="r-prop edge-b prop-pen" src="assets/decor/pen.webp" alt="" aria-hidden="true" draggable="false">`,
@@ -512,7 +587,7 @@ html:has(#rosterDialog[open]),body:has(#rosterDialog[open]){overflow:hidden;over
   function rCard(c,i){const wrap=rMake('div',rKind==='mafia'?'r-mafia-slot':rKind==='detective'?'r-photo-wrap':'r-hang');wrap.style.setProperty('--i',i);const b=rMake('button','r-card');b.type='button';b.setAttribute('aria-label',rName(c,i)+' 인물 소개');if(rKind==='police'){wrap.append(rMake('div','r-strap'),rMake('div','r-clip'));b.append(rMake('div','r-idhead','ASHPORT CONSTABULARY'));}b.append(rPortrait(c));const cap=rMake('div','r-caption');cap.append(rMake('span','r-num',rKind==='police'?'ID NO. 00'+rNo(i):'FILE / '+rNo(i)),rMake('strong','r-name',rName(c,i)),rMake('span','r-role',rRole(c,i)),rMake('span','r-hint','VIEW PROFILE  ›'));b.append(cap);b.addEventListener('click',()=>{rLastCard=b;rOpenDetail(i);});wrap.append(b);return wrap;}
   function rShowList(focus=true){if(focus)rStage.classList.add('r-return');rSelected=-1;rDetail.hidden=true;rList.hidden=false;rTitle.textContent=rThemes[rKind].title;rClose.textContent='← BACK TO FACTION';rStatus.textContent='03 PERSONNEL FILES';rGet('rKicker').textContent=factions[rKind].title+' / ARCHIVE';if(focus)(rLastCard||rTitle).focus({preventScroll:true});}
   function rOpen(){rKind=faction.dataset.kind;rLastCard=null;rosterDialog.dataset.kind=rKind;rStage.className='r-stage '+rKind;rStage.replaceChildren(...personnel[rKind].map(rCard));rGet('rDecor').innerHTML=rDecorations[rKind];rShowList(false);rGet('rVolume').value=volume.value;rosterDialog.showModal();rSyncMusic();rTitle.focus({preventScroll:true});}
-  function rOpenDetail(i){const c=personnel[rKind][i];rSelected=i;rTitle.textContent='PERSONNEL FILE / '+rNo(i);rClose.textContent='← BACK TO LIST';rStatus.textContent='FILE '+rNo(i)+' / 03';rGet('rKicker').textContent=rThemes[rKind].detail;rList.hidden=true;rDetail.hidden=false;const frame=rMake('article','r-dossier-frame');frame.dataset.kind=rKind;const visual=rMake('div','r-detail-visual');visual.append(rPortrait(c,true),rMake('div','r-portrait-note','PERSONNEL PORTRAIT / '+rNo(i)));const info=rMake('div','r-info');const name=rMake('h3','',rName(c,i));name.tabIndex=-1;info.append(rMake('div','mono',rThemes[rKind].detail),name,rMake('p','r-detail-role',rRole(c,i)));const dl=rMake('dl','r-data');for(const [key,val] of [['AFFILIATION',factions[rKind].title],['FILE NO.',rNo(i)],['RANK / ROLE',c.role||'미등록'],['AGE',c.age||'미등록'],['SPECIALTY',c.specialty||'미등록']])dl.append(rMake('dt','',key),rMake('dd','',val));info.append(dl,rMake('h4','','PROFILE / 인물 소개'),rMake('p','r-bio'+(c.bio?'':' r-empty'),c.bio||'아직 등록된 인물 소개가 없습니다. 추후 인물 설정과 초상화가 추가될 예정입니다.'));frame.append(visual,info);rDossier.replaceChildren(frame);rDossier.scrollTop=0;name.focus({preventScroll:true});}
+  function rOpenDetail(i){const c=personnel[rKind][i];rSelected=i;rTitle.textContent='PERSONNEL FILE / '+rNo(i);rClose.textContent='← BACK TO LIST';rStatus.textContent='FILE '+rNo(i)+' / 03';rGet('rKicker').textContent=rThemes[rKind].detail;rList.hidden=true;rDetail.hidden=false;const frame=rMake('article','r-dossier-frame');frame.dataset.kind=rKind;const visual=rMake('div','r-detail-visual');visual.append(rPortrait(c,true),rMake('div','r-portrait-note','PERSONNEL PORTRAIT / '+rNo(i)));const info=rMake('div','r-info');const name=rMake('h3','',rName(c,i));name.tabIndex=-1;info.append(rMake('div','mono',rThemes[rKind].detail),name,rMake('p','r-detail-role',rRole(c,i)));const dl=rMake('dl','r-data');for(const [key,val] of [['AFFILIATION',factions[rKind].title],['FILE NO.',rNo(i)],['RANK / ROLE',c.role||'미등록'],['AGE',c.age||'미등록'],['SPECIALTY',c.specialty||'미등록']])dl.append(rMake('dt','',key),rMake('dd','',val));info.append(dl,rMake('h4','','PROFILE / 인물 소개'),rMake('p','r-bio'+(c.bio?'':' r-empty'),c.bio||'아직 등록된 인물 소개가 없습니다. 추후 인물 설정이 추가될 예정입니다.'));frame.append(visual,info);rDossier.replaceChildren(frame);rDossier.scrollTop=0;name.focus({preventScroll:true});}
   function rBack(){if(rSelected>=0)rShowList();else if(rosterDialog.open)rosterDialog.close();}
   function rSyncMusic(){rGet('rMusic').textContent=audio.paused?'▶ BGM':'❚❚ BGM';rGet('rMusic').setAttribute('aria-label',audio.paused?'음악 재생':'음악 일시정지');}
   rGet('rMusic').addEventListener('click',()=>{if(!audio.getAttribute('src')){rStatus.textContent='공개 테스트 버전 / 음원 미포함';return;}if(audio.paused){start();}else audio.pause();});
