@@ -559,6 +559,10 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
 .org-section:last-child{background:var(--org-panel);padding:18px;border:1px solid var(--org-rule);margin-bottom:0}
 @media(max-width:680px){.org-facts{padding:13px;gap:10px}.org-facts div{grid-template-columns:1fr;gap:1px}.org-section h4{font-size:17px}.world-sheet .lore-paper h2{font-size:clamp(23px,6.4vw,33px)}.world-sheet .sheet-scroll .lore-paper{padding:22px 18px}.org-section:last-child{padding:14px}}
 
+
+/* v0.27 — prevent native selection and drag on archive pages. */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+img,a,svg{-webkit-user-drag:none;}
 </style>
 </head>
 <body>
@@ -642,7 +646,7 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
       </header>
       <div class="r-view" id="rList"><div class="r-decor" id="rDecor" aria-hidden="true"></div><div class="r-stage" id="rStage"></div></div>
       <div class="r-view" id="rDetail" hidden><div class="r-dossier" id="rDossier"></div></div>
-      <footer class="r-footer"><span class="mono" id="rStatus" aria-live="polite">03 PERSONNEL FILES</span><div class="r-audio"><div class="music-transport"><button type="button" class="music-icon " data-music="prev" aria-label="이전 곡" title="이전 곡" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button><button type="button" class="r-control" id="rMusic" aria-label="음악 재생">▶</button><button type="button" class="music-icon " data-music="next" aria-label="다음 곡" title="다음 곡" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button></div><span id="rTrackTitle" class="r-track-title">Flow</span><button type="button" class="music-icon music-toggle" data-music="toggle" aria-label="곡 목록" title="곡 목록" aria-expanded="false" aria-controls="rosterMusicMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><div class="music-menu" id="rosterMusicMenu" hidden aria-label="음악 재생 목록"><div class="music-menu-head">SOUNDTRACK <small>CREO / 04 TRACKS</small></div><div class="music-choices"></div></div><input id="rVolume" type="range" min="0" max="100" aria-label="음악 볼륨"></div></footer>
+      <footer class="r-footer"><span class="mono" id="rStatus" aria-live="polite">03 PERSONNEL FILES</span><div class="r-audio"><div class="music-transport"><button type="button" class="music-icon " data-music="prev" aria-label="이전 곡" title="이전 곡" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button><button type="button" class="r-control" id="rMusic" aria-label="음악 재생">▶</button><button type="button" class="music-icon " data-music="next" aria-label="다음 곡" title="다음 곡" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button></div><span id="rTrackTitle" class="r-track-title">Flow</span><button type="button" class="music-icon music-toggle" data-music="toggle" aria-label="곡 목록" title="곡 목록" aria-expanded="false" aria-controls="rosterMusicMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><div class="music-menu" id="rosterMusicMenu" hidden aria-label="음악 재생 목록"><div class="music-menu-head">SOUNDTRACK <small>CREO / 04 TRACKS</small></div><div class="music-choices"></div></div><input id="rVolume" type="range" min="0" max="100" step="0.5" value="22.5" aria-label="음악 볼륨"></div></footer>
     </div>
     <a class="creo-credit" href="https://www.youtube.com/channel/UCsCWA3Y3JppL6feQiMRgm6Q" target="_blank" rel="noopener noreferrer">All music © Creo</a>
   </dialog>
@@ -674,7 +678,7 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l5-4v12l-5-4H3z"></path><path d="M15 9q4 3 0 6"></path><path d="M18 7q6 5 0 10"></path></svg>
         </button>
         <label class="sr-only" for="volume">음량</label>
-        <span class="volume-slider"><input id="volume" type="range" min="0" max="100" value="45" aria-label="음량"></span>
+        <span class="volume-slider"><input id="volume" type="range" min="0" max="100" step="0.5" value="22.5" aria-label="음량"></span>
       </div>
     </div>
     <button class="replay" id="replay">↺ 인트로 다시 보기</button>
@@ -727,13 +731,21 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
 (()=>{
   const intro=document.querySelector('#intro'),main=document.querySelector('#main'),audio=document.querySelector('#bgm'),play=document.querySelector('#play'),volume=document.querySelector('#volume'),sound=document.querySelector('#sound'),silent=document.querySelector('#silent'),status=document.querySelector('#audioStatus'),introStatus=document.querySelector('#introStatus'),replay=document.querySelector('#replay');
 
+
+  // v0.27: native context menu and drag/selection prevention. No pointer or scroll interception.
+  document.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
+  document.addEventListener('dragstart',e=>e.preventDefault(),{capture:true});
+  document.addEventListener('selectstart',e=>e.preventDefault(),{capture:true});
   const trackTitle=document.querySelector('#trackTitle');
   const playlist=[{title:'Flow',src:audio.getAttribute('src')||''},...[{"title": "Sphere", "src": "assets/sphere.mp3"}, {"title": "Dimension", "src": "assets/dimension.mp3"}, {"title": "Prophecy", "src": "assets/prophecy.mp3"}]];
   let trackIndex=0;
   function setTrack(index){trackIndex=(index+playlist.length)%playlist.length;const t=playlist[trackIndex];if(t.src){if(audio.getAttribute('src')!==t.src){audio.src=t.src;audio.load();}else{try{audio.currentTime=0;}catch(e){}}}else{audio.removeAttribute('src');audio.load();}trackTitle.textContent='Creo — '+t.title;time();rSyncMusic();syncMusicMenus();}
   audio.addEventListener('ended',()=>{if(!playlist[trackIndex].src)return;setTrack(trackIndex+1);start();});
   let phase='intro',timer=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  try{const saved=localStorage.getItem('donstar_noir_volume');if(saved!==null)volume.value=saved;}catch(e){}
+  // v0.27: migrate the previous saved volume once, keeping subsequent adjustments.
+  const volumeKey='donstar_noir_volume_v027';
+  try{const saved=localStorage.getItem(volumeKey);const previous=localStorage.getItem('donstar_noir_volume');if(saved!==null&&Number.isFinite(Number(saved))){volume.value=saved;}else if(previous!==null&&Number.isFinite(Number(previous))){volume.value=Math.min(100,Math.max(0,Number(previous)))/2;}localStorage.setItem(volumeKey,volume.value);}catch(e){}
+  document.querySelector('#rVolume').value=volume.value;
   audio.volume=Number(volume.value)/100;
   function sync(){play.textContent=audio.paused?'▶':'❚❚';play.setAttribute('aria-label',audio.paused?'음악 재생':'음악 일시정지');}
   function start(){status.textContent='';introStatus.textContent='';if(!audio.getAttribute('src')){status.textContent='공개 테스트 버전 / 음원 미포함';return;}try{const p=audio.play();if(p)p.catch(e=>{if(e?.name==='AbortError')return;const msg='음악 재생에 실패했습니다. 재생 버튼을 다시 눌러 주세요.';status.textContent=msg;introStatus.textContent=msg;sync();});}catch(e){status.textContent='음악을 재생할 수 없습니다.';introStatus.textContent=status.textContent;}}
@@ -767,7 +779,7 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
   sound.addEventListener('click',()=>enter(true));
   silent.addEventListener('click',()=>enter(false));
   play.addEventListener('click',()=>audio.paused?start():audio.pause());
-  volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;try{localStorage.setItem('donstar_noir_volume', volume.value);}catch(e){}});
+  volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;try{localStorage.setItem(volumeKey, volume.value);}catch(e){}});
   for(const evt of ['play','pause','ended'])audio.addEventListener(evt,sync);
   const fmt=s=>Number.isFinite(s)?String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'):'--:--';
   function time(){document.querySelector('#time').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);}
