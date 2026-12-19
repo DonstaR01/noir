@@ -411,6 +411,25 @@ html:has(#rosterDialog[open]),body:has(#rosterDialog[open]){overflow:hidden;over
 @media(prefers-reduced-motion:reduce){.nda-signed .nda-trace{animation:none;stroke-dashoffset:0;}.nda-signed .nda-ink-finish{animation:none;opacity:1;}}
 
 
+
+/* v0.26 — Constabulary dossiers and restricted personnel record */
+.r-dossier-frame[data-kind=police] .r-info .r-quote{color:#e3edf9;border-left-color:#8da9ca;background:linear-gradient(100deg,#587ca633,transparent)}
+.r-dossier-frame[data-kind=police] .r-traits strong{color:#b8cce3}
+.r-dossier-frame[data-kind=police] .r-details li:before{background:#8da9ca}
+.r-dossier-frame[data-kind=police] .r-traits li{border-bottom-color:#728da43b}
+.r-info .r-censored-name{display:table;background:#080d14;color:#d5dce5;padding:4px 10px;border:1px solid #51657c;font-family:var(--mono);font-size:clamp(21px,3.6vw,37px);letter-spacing:.035em}
+.r-hang .r-censored-card{display:inline-block;align-self:flex-start;background:#141b24;color:#f1f4f8;padding:2px 5px;font-family:var(--mono);font-size:clamp(9px,1vw,13px);letter-spacing:.025em}
+.r-hang .r-card-alias{color:#253e56;font:600 clamp(13px,1.9vw,23px)/1.15 var(--en)}
+.r-restricted{margin-top:30px;padding:clamp(12px,2.6vw,23px);border:1px solid #526b86;background:#101a28;color:#d9e6f4;box-shadow:inset 0 0 32px #080e1755}
+.r-restricted-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:1px solid #526b8666;font:10px/1.5 var(--mono);letter-spacing:.08em;color:#a9bfd7}
+.r-restricted-stamp{border:1px solid #b6666d;color:#e39a9d;padding:4px 8px;letter-spacing:.1em}
+.r-restricted-data{margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:center}
+.r-restricted-data dt,.r-restricted-data dd{margin:0;padding:11px 0;border-bottom:1px solid #526b863a;font:13px/1.5 var(--kr);overflow-wrap:anywhere}
+.r-restricted-data dd{text-align:right;padding-left:10px}
+.r-redacted{display:inline-block;padding:5px 9px;background:#06090e;color:#a4aebc;font:10px/1.4 var(--mono);letter-spacing:.08em}
+.r-info .r-restricted .r-denied{margin:18px 0 6px;text-align:center;color:#e39a9d;font:600 14px/1.5 var(--mono);letter-spacing:.14em}
+.r-info .r-restricted .r-restricted-note{margin:0;text-align:center;color:#b0c0d2;font:12px/1.65 var(--kr)}
+
 /* v0.17: extended Black Crown dossiers */
 .r-info .r-quote{margin:14px 0 24px;padding:14px 17px;border-left:2px solid #bb9470;background:linear-gradient(100deg,#81465b30,transparent);color:#f1d4cb;font:400 15px/1.8 var(--kr);overflow-wrap:anywhere}
 .r-dossier-frame[data-kind=detective] .r-info .r-quote{color:#000000}
@@ -514,6 +533,32 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
 
 @media(min-width:681px){.wa-paper{padding-top:29px;padding-bottom:26px}.wa-body{gap:16px}.wa-paper .paper-seal{margin-top:19px}.wa-body .wa-incidents{gap:15px;margin:7px 0;padding:5px 0}.wa-paper[data-chapter="7"]{padding-top:20px;padding-bottom:20px}.wa-paper[data-chapter="7"] .wa-chapter{margin-top:9px}.wa-paper[data-chapter="7"] h2{font-size:clamp(28px,4.1vw,42px);margin:4px 0 6px}.wa-paper[data-chapter="7"] .wa-rule{margin-bottom:15px}.wa-paper[data-chapter="7"] .wa-body{gap:10px;line-height:1.55}.wa-faction{padding:4px 0;gap:4px}.wa-faction h4{font-size:clamp(23px,3.6vw,34px)}.wa-final-title{margin-top:5px!important;font-size:clamp(26px,3.8vw,39px)}.wa-paper[data-chapter="7"] .paper-seal{margin-top:14px;padding-top:9px}}
 
+
+/* v0.25 — organization archive; scoped to the existing map record sheet */
+.world-sheet{--org-ink:#453729;--org-muted:#765d3e;--org-accent:#76552e;--org-rule:#a28a6466;--org-paper:#ebddbd;--org-panel:#c6ae7926;--org-edge:#b49b71}
+.world-sheet[data-kind=mafia]{--org-ink:#ecdee0;--org-muted:#c3a6ae;--org-accent:#e1a0b3;--org-rule:#b86c8557;--org-paper:#24161e;--org-panel:#b86c8514;--org-edge:#805064}
+.world-sheet[data-kind=police]{--org-ink:#e2eaf6;--org-muted:#afc2db;--org-accent:#b6d2f2;--org-rule:#7f9bc45c;--org-paper:#142236;--org-panel:#7f9bc418;--org-edge:#526c91}
+.world-sheet .sheet-shell{height:min(100%,760px);border-color:var(--org-edge);background:var(--org-paper)}
+.world-sheet .sheet-toolbar{background:var(--org-paper);color:var(--org-accent);border-bottom:1px solid var(--org-rule)}
+.world-sheet .sheet-toolbar .archive-close{background:var(--org-panel);color:var(--org-ink);border:1px solid var(--org-rule)}
+.world-sheet .sheet-scroll{scrollbar-color:var(--org-edge) var(--org-paper)}
+.world-sheet .lore-paper{background:radial-gradient(ellipse at 50% 20%,var(--org-panel),transparent 70%),var(--org-paper);color:var(--org-ink);box-shadow:none}
+.world-sheet .lore-paper h2{color:var(--org-accent);font-weight:600;text-wrap:balance}
+.world-sheet .lore-paper h3,.world-sheet .lore-paper .mono,.world-sheet .paper-seal{color:var(--org-muted)}
+.world-sheet .lore-paper hr,.world-sheet .paper-seal{border-color:var(--org-rule)}
+.world-sheet .lore-text{white-space:normal;min-height:0;color:var(--org-ink);font-size:clamp(14px,1.35vw,16px);line-height:1.9}
+.org-motto{font:italic 400 clamp(17px,2vw,23px)/1.4 var(--en);color:var(--org-accent);margin:0 0 17px}
+.org-intro{margin:0 0 25px;font-weight:500}
+.org-facts{margin:0 0 30px;padding:16px 18px;border:1px solid var(--org-rule);background:var(--org-panel);display:grid;gap:13px}
+.org-facts div{display:grid;grid-template-columns:minmax(100px, .44fr) 1fr;gap:12px;align-items:baseline}
+.org-facts dt,.org-section .org-en{font:600 11px/1.5 var(--en);letter-spacing:.13em;color:var(--org-muted)}
+.org-facts dd{margin:0;color:var(--org-ink);font-weight:600;overflow-wrap:anywhere}
+.org-section{padding:21px 0 0;margin:0 0 22px;border-top:1px solid var(--org-rule)}
+.org-section h4{margin:5px 0 9px;color:var(--org-accent);font:700 19px/1.4 var(--kr)}
+.org-section p{margin:0;overflow-wrap:anywhere}
+.org-section:last-child{background:var(--org-panel);padding:18px;border:1px solid var(--org-rule);margin-bottom:0}
+@media(max-width:680px){.org-facts{padding:13px;gap:10px}.org-facts div{grid-template-columns:1fr;gap:1px}.org-section h4{font-size:17px}.world-sheet .lore-paper h2{font-size:clamp(23px,6.4vw,33px)}.world-sheet .sheet-scroll .lore-paper{padding:22px 18px}.org-section:last-child{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -608,7 +653,7 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
       <div class="map-wrap" id="mapWrap" inert>
         <img src="assets/ashport-map.webp" alt="애쉬포트 도시 지도. 세 주요 세력의 위치가 표시되어 있습니다.">
         <button class="map-hotspot" type="button" data-lore="mafia" aria-label="블랙 크라운 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M83 9 C55 -3 10 3 4 29 C-7 52 4 84 27 94 C54 107 94 87 97 57 C102 31 93 12 77 7"/></svg></button>
-        <button class="map-hotspot" type="button" data-lore="detective" aria-label="할로웨이 탐정 사무소 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M81 8 C53 -1 12 4 5 31 C-5 54 4 84 30 94 C59 104 94 85 97 56 C101 31 91 12 76 6"/></svg></button>
+        <button class="map-hotspot" type="button" data-lore="detective" aria-label="홀로웨이 탐정 사무소 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M81 8 C53 -1 12 4 5 31 C-5 54 4 84 30 94 C59 104 94 85 97 56 C101 31 91 12 76 6"/></svg></button>
         <button class="map-hotspot" type="button" data-lore="police" aria-label="애쉬포트 경찰대 설정 열람"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M83 8 C54 -2 10 4 4 32 C-5 60 9 85 30 94 C62 104 94 86 97 56 C100 30 92 12 77 6"/></svg></button>
       </div>
     </div>
@@ -767,9 +812,9 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
       {name:"Charlotte Finch", alias:"Lens", age:"29세", role:"증거 수집 담당자", specialty:"현장 조사, 사진 촬영 및 물적 증거 확보", quote:"찰칵! 이제 빼도 박도 못 할걸요? 후훗…", personality:[["쾌활함", "밝고 긍정적인 태도로 주변 사람들의 분위기를 환기한다."], ["장난기", "가벼운 농담이나 동료를 놀리는 것을 즐긴다."], ["호기심", "흥미로운 사건이나 수상한 정황을 쉽게 지나치지 못한다."], ["관찰력", "다른 사람들이 무심코 지나치는 시각적인 단서를 발견하는 데 능하다."], ["순발력", "예상치 못한 상황에서도 기민하게 판단하고 대응한다."], ["대담함", "결정적인 증거를 확보하기 위해 위험을 감수하는 것에도 거리낌이 없다."], ["자유분방함", "지나치게 딱딱한 격식이나 정해진 틀에 얽매이는 것을 좋아하지 않는다."]], details:["밝은 금발의 웨이브 단발머리와 푸른 눈동자를 지닌 여성이다. 베이지색 코트와 버건디색 목도리를 즐겨 착용하며 가죽 가방과 카메라를 항상 소지하고 다닌다.", "어린 시절부터 사진 촬영에 깊은 흥미를 가지고 있었다. 일상의 순간을 사진으로 남기는 것을 좋아했으며, 사진이 사람의 기억보다 정확하게 사실을 기록할 수 있다는 점에 매력을 느꼈다.", "탐정이 되기 전에는 신문사의 사진기자로 활동했다. 당시 다양한 사건 현장을 경험하면서 단순히 사건을 기록하는 것을 넘어 그 이면에 숨겨진 진실을 밝혀내는 일에 흥미를 갖게 되었다.", "홀로웨이 탐정 사무소에서 현장 조사와 사진 촬영을 통한 증거 확보를 전담한다. 사진 촬영뿐만 아니라 필름 현상과 인화에도 능숙하다.", "뛰어난 시각적 기억력을 지녔다. 이전에 방문했던 장소의 구조나 사물의 배치를 비교적 정확하게 기억하며 미세한 변화도 빠르게 알아차린다.", "카메라를 자신의 가장 중요한 업무 도구이자 소중한 동반자로 여긴다. 카메라의 관리에 상당히 신경을 쓰며 타인이 허락 없이 만지는 것을 싫어한다.", "사진은 촬영자의 의도에 따라 전혀 다른 의미를 전달할 수도 있다고 생각한다. 따라서 증거 사진을 촬영할 때는 자신의 주관적인 판단을 배제하고 현장의 상태를 최대한 객관적으로 기록하려 한다.", "평소에는 장난스럽고 여유로운 모습을 보이지만 카메라의 뷰파인더를 들여다보는 순간만큼은 놀라울 정도로 진지해진다.", "사교성이 뛰어나며 애쉬포트의 상인과 주민들에게 친근하게 접근한다. 오랜 현장 경험을 통해 도시의 지리와 골목길, 지역별 분위기에도 익숙하다.", "사무소 내에서 분위기 메이커 역할을 한다. 엘리너와 에드워드가 사건에 지나치게 몰두하여 분위기가 무거워질 때면 가벼운 농담을 건네곤 한다.", "엘리너의 추리력과 판단력을 깊이 신뢰한다. 평소에는 격식 없이 친근하게 대하지만 그녀가 진지하게 내린 지시만큼은 충실하게 따른다.", "에드워드보다 현장 경험이 풍부한 선배로서 실질적인 수사 요령을 알려준다. 그의 지나치게 정중한 말투와 진지한 성격을 재미있어하며 종종 장난을 친다.", "에드워드가 피해자의 사연에 지나치게 감정이입하거나 자신의 실수를 자책할 때면 함께 식사를 하거나 산책을 나가는 등 자연스럽게 기분을 풀어주려 한다.", "호기심이 지나치게 강하여 수상한 상황을 발견하면 자신의 안전보다 증거 확보를 우선시하는 경향이 있다. 이 때문에 엘리너에게 질책을 받는 일이 적지 않다.", "범죄 조직과의 공조에 대해서는 경계심을 가지고 있지만 상대의 소속만으로 그 사람의 모든 것을 판단하지는 않는다. 블랙 크라운의 핵심 구성원들에게도 상당한 호기심을 보인다.", "고급스럽고 격식 있는 장소보다는 사람들이 자유롭게 이야기하며 어울리는 식당이나 카페를 선호한다. 달콤한 디저트와 밀크티를 특히 좋아한다.", "업무와 관계없는 일상적인 사진도 자주 촬영한다. 사무소 구성원들의 자연스러운 모습이나 애쉬포트의 거리 풍경을 담은 사진들을 개인적으로 보관하고 있다.", "동료들의 우스꽝스러운 순간을 사진으로 남기는 것을 즐긴다. 사무소 한편에는 그녀가 촬영한 일상 사진들이 빼곡하게 붙어 있다.", "자신의 밝은 성격이 타인의 아픔을 가볍게 여기는 태도로 비치는 것을 경계한다. 피해자나 유가족을 대할 때는 평소의 장난기를 거두고 진중한 태도를 보인다.", "사진은 범죄의 증거를 남기는 수단인 동시에 다시 돌아오지 않을 소중한 순간을 기록하는 수단이라고 생각한다."], image:'assets/characters/detective-03.webp', portrait:'assets/characters/detective-03-portrait.webp',  position:'50% 10%', mobilePosition:'50% 22%', landscapePosition:'50% 17%'}
     ],
     police: [
-      {name:'', role:'', image:'assets/characters/police-01.webp', portrait:'assets/characters/police-01-portrait.webp', age:'', specialty:'', bio:'', position:'50% 9%', mobilePosition:'50% 17%', landscapePosition:'50% 15%'},
-      {name:'', role:'', image:'assets/characters/police-02.webp', portrait:'assets/characters/police-02-portrait.webp', age:'', specialty:'', bio:'', position:'50% 8%', mobilePosition:'50% 13%', landscapePosition:'50% 12%'},
-      {name:'', role:'', image:'assets/characters/police-03.webp', portrait:'assets/characters/police-03-portrait.webp', age:'', specialty:'', bio:'', position:'50% 15%', mobilePosition:'50% 25%', landscapePosition:'50% 22%'}
+      {"name":"Arthur Whitlock","alias":"The Guv'nor","age":"48세","role":"경찰서장","specialty":"애쉬포트 내 경찰 조직 통솔, 수사 총괄 및 위기 대응","quote":"완벽범죄는 없어. 내가 있는 한 말이지.","personality":[["호방함","사소한 일에 연연하지 않으며 통이 크다."],["정의감","시민의 안전과 사회의 질서를 지키는 것을 최우선으로 여긴다."],["자신감","자신의 경험과 판단력에 대한 확신이 강하다."],["노련함","위기 상황에서도 당황하지 않고 침착하게 대응한다."],["책임감","부하의 안전과 조직의 명예를 중요하게 여긴다."],["융통성","원칙을 중시하지만 형식과 절차에만 얽매이지 않는다."],["인간미","권위적인 직책과 달리 부하들에게 친근하게 다가가며 농담도 즐긴다."]],"details":["금발과 푸른 눈동자, 잘 정돈된 수염을 지닌 건장한 체격의 중년 남성이다. 평소에는 훈장과 계급장이 달린 남색 경찰 제복을 착용한다.","애쉬포트 경찰대의 수장으로서 도시 전반의 치안 유지와 경찰 조직 운영을 담당한다. 뛰어난 지휘 능력과 풍부한 경험으로 경찰대 내부에서 두터운 신망을 얻고 있다.","전쟁에 참전한 경력이 있으며 당시 쌓은 지휘 경험과 위기 대응 능력을 경찰 조직 운영에도 적극적으로 활용하고 있다.","빅터 베인과는 전쟁 당시 생사를 함께했던 오랜 전우 관계다. 서로의 목숨을 구해준 경험이 있을 정도로 깊은 신뢰를 형성하고 있다.","전쟁 중 무고한 시민들이 희생되는 모습을 수없이 목격했으며, 종전 이후에는 시민들이 안심하고 살아갈 수 있는 사회를 만드는 데 자신의 삶을 바치기로 결심했다.","전쟁에서 돌아온 뒤 경찰 조직에 복귀하여 뛰어난 공적과 지휘 능력을 인정받았으며, 현재는 애쉬포트 경찰서장의 자리에 올라 있다.","전쟁을 통해 익힌 다양한 전투 기술과 실전 경험을 보유하고 있다. 나이가 들었음에도 꾸준한 신체 단련을 통해 뛰어난 체력을 유지하고 있다.","평소 호탕하게 웃으며 주변 사람들에게 가벼운 농담을 건네는 것을 즐긴다. 그러나 업무에 돌입하면 특유의 여유로운 태도 속에서도 강한 집중력과 판단력을 보여준다.","부하의 실수에는 비교적 관대한 편이지만 권력 남용, 부정부패, 시민에 대한 부당한 대우 등 경찰관으로서의 본분을 저버리는 행위에는 매우 엄격하다.","법은 권력을 가진 사람의 편의를 위해 존재하는 것이 아니라 시민의 안전과 권리를 보호하기 위해 존재한다고 생각한다.","현장 경찰관들의 의견과 판단을 존중한다. 직접 현장을 경험하지 않은 사람이 직책만을 앞세워 모든 것을 결정하는 행위를 경계한다.","빅터가 범죄 조직의 수장이 된 것에 대해서는 여전히 안타까움을 느끼고 있다. 그를 오랜 친구로서 신뢰하지만, 그의 범죄 행위까지 용인하는 것은 아니다.","빅터와 단둘이 있을 때는 경찰서장이라는 직책을 내려놓고 오랜 친구처럼 대한다. 과거의 일화를 이야기하거나 서로의 나이와 달라진 모습을 소재로 농담을 주고받기도 한다.","엘리너의 뛰어난 추리력과 독립적인 판단력을 높이 평가한다. 경찰의 수사 결과에 대한 그녀의 반론과 지적도 합리적인 근거가 있다면 기꺼이 받아들인다.","숙성된 위스키와 시가를 즐긴다. 드물게 빅터와 함께 술잔을 기울이며 오랜 전우로서의 시간을 보내기도 한다.","자신감이 지나쳐 때로는 자신의 판단과 경험을 과신하는 경향이 있다. 특히 부하가 위험에 처한 상황에서는 경찰서장이라는 직책에도 불구하고 직접 현장에 나서려 한다.","수사를 담당하던 경찰관들의 의문사에 대해 깊은 책임감을 느끼고 있다. 평소의 호탕한 모습과 달리 해당 사건에 관한 이야기를 나눌 때는 매우 진중한 태도를 보인다.","블랙 크라운과의 공조수사가 경찰 조직 내부에서 논란을 일으킬 수 있다는 사실을 인지하고 있다. 그럼에도 사건을 해결하고 더 이상의 피해를 막기 위해 빅터의 제안을 받아들이며, 홀로웨이 탐정 사무소에 협력을 요청한다."], image:'assets/characters/police-01.webp', portrait:'assets/characters/police-01-portrait.webp',  position:'50% 9%', mobilePosition:'50% 17%', landscapePosition:'50% 15%'},
+      {"name":"Victoria Sterling","alias":"Black Cosmos","age":"31세","role":"기동대장","specialty":"기동부대 운영 및 관리, 현장 지휘, 치안 작전 총괄","quote":"명심해, 시민들의 안전은 우리의 손에 달려있다.","personality":[["강직함","자신의 신념과 경찰관으로서의 본분을 철저하게 지킨다."],["엄격함","자신과 부하 모두에게 높은 수준의 규율을 요구한다."],["철저함","장비 관리부터 작전 준비까지 사소한 부분도 소홀히 하지 않는다."],["결단력","긴급한 상황에서 신속하고 과감하게 판단한다."],["책임감","부하와 시민들의 안전을 자신의 책임으로 여긴다."],["원칙주의","정해진 법과 절차를 위반하는 행위를 용납하지 않는다."],["외강내유","겉으로는 냉정하고 엄격하지만 내면에는 깊은 인간미를 지니고 있다."]],"details":["검은 머리카락과 적안을 지닌 여성이다. 평소 머리를 단정하게 올려 묶으며 흐트러짐 없는 남색 경찰 제복을 착용한다.","질서와 조화를 상징하는 꽃인 코스모스와 그녀 특유의 차갑고 냉정한 성품에서 비롯된 Black Cosmos라는 별칭을 가지고 있다.","애쉬포트 경찰대 소속 기동부대의 지휘관으로서 부대 행정, 장비 및 청사 관리, 대원들의 근무와 훈련, 현장 작전 전반을 총괄한다.","뛰어난 상황 판단력과 지휘 능력을 지니고 있다. 혼란스러운 현장에서도 신속하게 질서를 확립하고 부대원들을 체계적으로 통솔하는 데 능숙하다.","전쟁 당시 사회 질서가 무너지면서 무고한 시민들이 겪는 혼란과 피해를 목격했다. 이를 계기로 시민들이 안심하고 살아갈 수 있는 사회를 만드는 것을 자신의 사명으로 삼았다.","다양한 전투 기술과 제압술에 능숙하며 꾸준한 신체 단련을 통해 뛰어난 체력과 전투 능력을 유지하고 있다.","무력은 시민을 보호하기 위한 최후의 수단이라고 생각한다. 불필요한 무력 행사와 경찰관의 권력 남용을 강하게 경멸한다.","부대원들에게 엄격한 규율을 요구하지만 정작 자신에게는 그보다 더욱 높은 기준을 적용한다. 자신이 실천하지 못하는 행동을 부하에게 요구하지 않는다.","경찰관의 사소한 부주의가 시민과 동료의 안전을 위협할 수 있다고 생각한다. 장비 점검과 작전 준비에 유독 철저한 것도 이러한 가치관에서 비롯되었다.","부하의 실수에 대해서는 엄격하게 질책하지만, 정당한 절차와 지시에 따라 행동한 부하에게 부당한 책임이 돌아가는 것은 결코 용납하지 않는다.","부대원 개개인의 이름과 특기, 건강 상태 등을 세심하게 파악하고 있다. 직접적으로 애정을 표현하지는 않지만 부하들의 안전과 복지에도 상당한 관심을 기울인다.","평소에는 좀처럼 미소를 짓지 않으며 짧고 단호한 화법을 사용한다. 감정적인 언쟁이나 불필요한 말다툼을 좋아하지 않는다.","아서 휘트록의 지휘 능력과 풍부한 경험을 높이 평가하며 경찰관으로서 깊이 존경한다. 다만 그의 지나치게 호방하고 격식 없는 태도에 대해서는 종종 난색을 표하기도 한다.","상관의 결정이라 할지라도 법과 경찰관으로서의 본분에 어긋난다고 판단하면 자신의 의견을 분명하게 밝힌다. 맹목적인 복종은 진정한 충성심이 아니라고 생각한다.","블랙 크라운과의 공조수사에 가장 강하게 반대했던 인물이다. 범죄 조직과 경찰의 협력이 경찰대의 신뢰와 법의 권위를 훼손할 가능성을 우려하고 있다.","카산드라의 거침없는 언행과 충동적인 성격을 탐탁지 않게 여긴다. 그러나 그녀의 뛰어난 현장 지휘 능력과 부하를 아끼는 태도만큼은 내심 인정하고 있다.","자신의 원칙을 지나치게 중시한 나머지 예외적인 상황에서 융통성을 발휘하지 못하기도 한다. 정해진 절차만으로 해결할 수 없는 문제를 마주했을 때 내적인 갈등을 겪는다.","타인에게 자신의 피로나 고민을 드러내는 것을 꺼린다. 부하들에게 모범을 보여야 한다는 책임감 때문에 휴식조차 제대로 취하지 않는 경우가 있다.","화려한 사치품보다는 실용적이고 단정한 물건을 선호한다. 업무용 장비와 개인 소지품을 항상 깔끔하게 정돈하는 습관이 있다.","시민들이 안전하게 일상을 보내는 모습을 바라보는 것을 좋아한다. 자신이 지키고자 하는 질서란 단순히 법을 준수하는 사회가 아니라 시민들이 두려움 없이 살아갈 수 있는 사회라고 생각한다."], image:'assets/characters/police-02.webp', portrait:'assets/characters/police-02-portrait.webp',  position:'50% 8%', mobilePosition:'50% 13%', landscapePosition:'50% 12%'},
+      {"name":"[Censored]","alias":"Evelyn","age":"33세","role":"잠입형사","specialty":"비밀작전 수행 및 잠입 수사 담당","quote":"누구도 내 이름을 몰라. 한 번도 들킨 적이 없거든.","personality":[["능청스러움","자신의 본심을 숨기며 태연하게 행동한다."],["임기응변","예상치 못한 상황에서도 자연스럽게 대응한다."],["비밀주의","자신의 과거와 신상에 관한 정보를 철저하게 감춘다."],["대담함","위험한 상황에서도 좀처럼 위축되지 않는다."],["적응력","상대와 환경에 따라 말투와 행동 방식을 능숙하게 바꾼다."],["실용주의","형식적인 격식보다는 실질적인 성과를 중요하게 여긴다."],["여유로움","긴박한 상황에서도 농담을 건넬 정도로 여유가 있다."]],"details":["검은색과 푸른색이 섞인 투톤 헤어와 푸른 눈동자를 지닌 여성이다. 경찰 제복보다는 검은색 정장과 페도라 등의 사복 차림을 선호한다.","본명은 기밀로 분류되어 있으며, 경찰대 내부에서도 그녀의 정확한 신원을 알고 있는 사람은 아서 휘트록뿐이다.","Evelyn은 현재 사용하고 있는 가명이다. 본명과 어떠한 연관성이 있는지조차 알려지지 않았다.","애쉬포트 경찰대 소속 잠입형사로서 일반적인 경찰관이 접근하기 어려운 장소나 범죄 조직에 관한 비밀 수사를 담당한다.","뛰어난 연기력과 임기응변 능력을 지녔다. 상황에 따라 전혀 다른 성격의 인물처럼 행동할 수 있어 그녀의 본래 성격을 정확하게 파악하기 어렵다.","잠입 수사에 투입된 이후 자신의 신원이 외부에 발각된 전례가 없다. 이러한 경력과 자신의 능력에 대해 상당한 자부심을 가지고 있다.","애쉬포트의 지하 사회와 범죄 조직들의 생리에 밝다. 도시의 상류층부터 빈민가에 이르기까지 다양한 계층의 사람들을 상대하는 데 능숙하다.","뛰어난 관찰력과 기억력을 지녔으며 주변 사람들의 말투와 행동, 분위기의 변화를 민감하게 알아차린다.","평소에는 가벼운 농담과 능청스러운 화법을 즐긴다. 자신이 곤란한 질문을 받았을 때는 오히려 상대방을 놀리거나 화제를 돌리곤 한다.","자신의 과거에 관한 질문을 받으면 매번 서로 다른 이야기를 들려준다. 그중 어느 이야기가 사실인지는 아무도 알지 못한다.","다양한 전투 기술과 제압술에 능숙하지만 불필요한 충돌은 최대한 피하는 편이다. 자신의 임무는 무력을 과시하는 것이 아니라 필요한 정보를 확보하고 무사히 돌아오는 것이라 생각한다.","경찰대 내부에서도 비교적 자유로운 근무 형태를 보장받고 있으며, 비밀작전에 관한 주요 보고는 아서 휘트록에게 직접 전달한다.","아서의 능력과 판단력을 깊이 신뢰한다. 평소에는 그에게도 거리낌 없이 농담을 건네지만, 자신에게 부여된 임무만큼은 책임감을 가지고 수행한다.","빅토리아의 지나치게 엄격한 성격과 규율을 답답하게 여기며 종종 그녀를 놀리곤 한다. 그러나 현장 지휘관으로서의 능력과 책임감은 높이 평가하고 있다.","블랙 크라운과의 공조수사에 비교적 긍정적인 태도를 보인다. 범죄 조직의 도움을 받는다는 사실보다는 그 협력이 실제 사건 해결에 얼마나 기여할 수 있는지를 중요하게 여긴다.","스칼렛과 마찬가지로 타인의 심리를 파악하고 자신의 의도를 감추는 데 능숙하다. 서로의 본심을 쉽게 파악할 수 없다는 점에서 스칼렛에게 상당한 흥미를 느낀다.","장기간 다른 인물로 살아가는 생활에 익숙해져 자신의 사적인 감정이나 고민을 타인에게 털어놓는 일이 거의 없다.","타인의 거짓말은 쉽게 간파하면서도 자신이 진심을 이야기해야 하는 상황에서는 오히려 어색한 모습을 보인다.","업무와 사생활의 경계를 명확하게 구분하는 듯 보이지만, 정작 업무에서 벗어난 그녀가 어떤 삶을 살아가는지는 동료들조차 알지 못한다.","출생지, 가족관계, 전쟁 당시의 행적 및 경찰대에 입단하기 이전의 경력은 모두 기밀로 분류되어 있다."],"restricted":["본명","출생지","가족관계","전쟁 당시 행적","경찰대 입단 이전 경력"], image:'assets/characters/police-03.webp', portrait:'assets/characters/police-03-portrait.webp',  position:'50% 15%', mobilePosition:'50% 25%', landscapePosition:'50% 22%'}
     ]
   };
   const rGet=id=>document.getElementById(id), rStage=rGet('rStage'), rList=rGet('rList'), rDetail=rGet('rDetail'), rDossier=rGet('rDossier'), rTitle=rGet('rosterTitle'), rClose=rGet('rosterClose'), rStatus=rGet('rStatus');
@@ -788,10 +833,11 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
     detective:`<img class="r-prop edge-a prop-magnifier" src="assets/decor/magnifier.webp" alt="" aria-hidden="true" draggable="false"><img class="r-prop edge-b prop-pen" src="assets/decor/pen.webp" alt="" aria-hidden="true" draggable="false">`,
     police:`<img class="r-prop edge-a prop-handcuffs" src="assets/decor/handcuffs.webp" alt="" aria-hidden="true" draggable="false"><img class="r-prop edge-b prop-uniform" src="assets/decor/uniform.webp" alt="" aria-hidden="true" draggable="false">`
   };
-  function rCard(c,i){const wrap=rMake('div',rKind==='mafia'?'r-mafia-slot':rKind==='detective'?'r-photo-wrap':'r-hang');wrap.style.setProperty('--i',i);const b=rMake('button','r-card');b.type='button';b.setAttribute('aria-label',rName(c,i)+' 인물 소개');if(rKind==='police'){wrap.append(rMake('div','r-strap'),rMake('div','r-clip'));b.append(rMake('div','r-idhead','ASHPORT CONSTABULARY'));}b.append(rPortrait(c));const cap=rMake('div','r-caption');cap.append(rMake('span','r-num',rKind==='police'?'ID NO. 00'+rNo(i):'FILE / '+rNo(i)),rMake('strong','r-name',rName(c,i)),rMake('span','r-role',c.listRole||rRole(c,i)),rMake('span','r-hint','VIEW PROFILE  ›'));b.append(cap);b.addEventListener('click',()=>{rLastCard=b;rOpenDetail(i);});wrap.append(b);return wrap;}
+  function rCard(c,i){const wrap=rMake('div',rKind==='mafia'?'r-mafia-slot':rKind==='detective'?'r-photo-wrap':'r-hang');wrap.style.setProperty('--i',i);const b=rMake('button','r-card');b.type='button';b.setAttribute('aria-label',rName(c,i)+' 인물 소개');if(rKind==='police'){wrap.append(rMake('div','r-strap'),rMake('div','r-clip'));b.append(rMake('div','r-idhead','ASHPORT CONSTABULARY'));}b.append(rPortrait(c));const cap=rMake('div','r-caption');cap.append(rMake('span','r-num',rKind==='police'?'ID NO. 00'+rNo(i):'FILE / '+rNo(i)),rMake('strong',c.restricted?'r-name r-censored-card':'r-name',rName(c,i)),...(c.restricted?[rMake('span','r-card-alias',c.alias)]:[]),rMake('span','r-role',c.listRole||rRole(c,i)),rMake('span','r-hint','VIEW PROFILE  ›'));b.append(cap);b.addEventListener('click',()=>{rLastCard=b;rOpenDetail(i);});wrap.append(b);return wrap;}
   function rShowList(focus=true){if(focus)rStage.classList.add('r-return');rSelected=-1;rDetail.hidden=true;rList.hidden=false;rTitle.textContent=rThemes[rKind].title;rClose.textContent='← BACK TO FACTION';rStatus.textContent='03 PERSONNEL FILES';rGet('rKicker').textContent=factions[rKind].title+' / ARCHIVE';if(focus)(rLastCard||rTitle).focus({preventScroll:true});}
   function rOpen(){rKind=faction.dataset.kind;rLastCard=null;rosterDialog.dataset.kind=rKind;rStage.className='r-stage '+rKind;rStage.replaceChildren(...personnel[rKind].map(rCard));rGet('rDecor').innerHTML=rDecorations[rKind];rShowList(false);rGet('rVolume').value=volume.value;rosterDialog.showModal();rSyncMusic();rTitle.focus({preventScroll:true});}
-  function rOpenDetail(i){const c=personnel[rKind][i];rSelected=i;rTitle.textContent='PERSONNEL FILE / '+rNo(i);rClose.textContent='← BACK TO LIST';rStatus.textContent='FILE '+rNo(i)+' / 03';rGet('rKicker').textContent=rThemes[rKind].detail;rList.hidden=true;rDetail.hidden=false;const frame=rMake('article','r-dossier-frame');frame.dataset.kind=rKind;const visual=rMake('div','r-detail-visual');visual.append(rPortrait(c,true),rMake('div','r-portrait-note','PERSONNEL PORTRAIT / '+rNo(i)));const info=rMake('div','r-info');const name=rMake('h3','',rName(c,i));name.tabIndex=-1;info.append(rMake('div','mono',rThemes[rKind].detail),name);if(c.alias){frame.classList.add('has-record');info.append(rMake('p','r-alias',c.alias));}info.append(rMake('p','r-detail-role',rRole(c,i)));if(c.quote)info.append(rMake('blockquote','r-quote','“'+c.quote+'”'));const dl=rMake('dl','r-data');for(const [key,val] of [['AFFILIATION',factions[rKind].title],['FILE NO.',rNo(i)],...(c.alias?[['ALIAS',c.alias]]:[]),['RANK / ROLE',c.role||'미등록'],['AGE',c.age||'미등록'],['SPECIALTY',c.specialty||'미등록']])dl.append(rMake('dt','',key),rMake('dd','',val));info.append(dl);if(c.personality?.length){info.append(rMake('h4','','PERSONALITY / 성격'));const ul=rMake('ul','r-traits');for(const [label,desc] of c.personality){const li=rMake('li','');li.append(rMake('strong','',label),rMake('span','',desc));ul.append(li);}info.append(ul);}if(c.details?.length){info.append(rMake('h4','','PROFILE / 상세정보'));const ul=rMake('ul','r-details');for(const text of c.details)ul.append(rMake('li','',text));info.append(ul);}else info.append(rMake('h4','','PROFILE / 인물 소개'),rMake('p','r-bio'+(c.bio?'':' r-empty'),c.bio||'아직 등록된 인물 소개가 없습니다. 추후 인물 설정이 추가될 예정입니다.'));frame.append(visual,info);rDossier.replaceChildren(frame);rDossier.scrollTop=0;name.focus({preventScroll:true});}
+  function rRestricted(c){const panel=rMake('section','r-restricted');panel.setAttribute('aria-label','기밀 인물 기록');const head=rMake('div','r-restricted-head');head.append(rMake('span','','RESTRICTED PERSONNEL RECORD'),rMake('span','r-restricted-stamp','CLASSIFIED'));const dl=rMake('dl','r-restricted-data');for(const label of c.restricted){const dd=rMake('dd','');dd.append(rMake('span','r-redacted','REDACTED'));dl.append(rMake('dt','',label),dd);}panel.append(head,dl,rMake('p','r-denied','ACCESS DENIED'),rMake('p','r-restricted-note','경찰서장의 특별 승인 없이는 열람할 수 없는 정보입니다.'));return panel;}
+  function rOpenDetail(i){const c=personnel[rKind][i];rSelected=i;rTitle.textContent='PERSONNEL FILE / '+rNo(i);rClose.textContent='← BACK TO LIST';rStatus.textContent='FILE '+rNo(i)+' / 03';rGet('rKicker').textContent=rThemes[rKind].detail;rList.hidden=true;rDetail.hidden=false;const frame=rMake('article','r-dossier-frame');frame.dataset.kind=rKind;const visual=rMake('div','r-detail-visual');visual.append(rPortrait(c,true),rMake('div','r-portrait-note','PERSONNEL PORTRAIT / '+rNo(i)));const info=rMake('div','r-info');const name=rMake('h3',c.restricted?'r-censored-name':'',rName(c,i));name.tabIndex=-1;info.append(rMake('div','mono',rThemes[rKind].detail),name);if(c.alias){frame.classList.add('has-record');info.append(rMake('p','r-alias',c.alias));}info.append(rMake('p','r-detail-role',rRole(c,i)));if(c.quote)info.append(rMake('blockquote','r-quote','“'+c.quote+'”'));const dl=rMake('dl','r-data');for(const [key,val] of [['AFFILIATION',factions[rKind].title],['FILE NO.',rNo(i)],...(c.alias?[['ALIAS',c.alias]]:[]),['RANK / ROLE',c.role||'미등록'],['AGE',c.age||'미등록'],['SPECIALTY',c.specialty||'미등록']])dl.append(rMake('dt','',key),rMake('dd','',val));info.append(dl);if(c.personality?.length){info.append(rMake('h4','','PERSONALITY / 성격'));const ul=rMake('ul','r-traits');for(const [label,desc] of c.personality){const li=rMake('li','');li.append(rMake('strong','',label),rMake('span','',desc));ul.append(li);}info.append(ul);}if(c.details?.length){info.append(rMake('h4','','PROFILE / 상세정보'));const ul=rMake('ul','r-details');for(const text of c.details)ul.append(rMake('li','',text));info.append(ul);}else info.append(rMake('h4','','PROFILE / 인물 소개'),rMake('p','r-bio'+(c.bio?'':' r-empty'),c.bio||'아직 등록된 인물 소개가 없습니다. 추후 인물 설정이 추가될 예정입니다.'));if(c.restricted)info.append(rRestricted(c));frame.append(visual,info);rDossier.replaceChildren(frame);rDossier.scrollTop=0;name.focus({preventScroll:true});}
   function rBack(){if(rSelected>=0)rShowList();else if(rosterDialog.open)rosterDialog.close();}
   function rSyncMusic(){rGet('rMusic').title='Creo — '+playlist[trackIndex].title;rGet('rMusic').textContent=audio.paused?'▶':'❚❚';rGet('rMusic').setAttribute('aria-label',audio.paused?'음악 재생':'음악 일시정지');}
   rGet('rMusic').addEventListener('click',()=>{if(!audio.getAttribute('src')){rStatus.textContent='공개 테스트 버전 / 음원 미포함';return;}if(audio.paused){start();}else audio.pause();});
@@ -818,14 +864,128 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
   // Add the final story here. Plain text supports paragraphs and line breaks.
   // No unapproved worldbuilding has been inserted.
   const loreRecords={
-    world:{text:''},
-    mafia:{title:'THE BLACK CROWN',subtitle:'블랙 크라운 · Black Crown Hotel',index:'01',text:''},
-    detective:{title:'HOLLOWAY DETECTIVE AGENCY',subtitle:'할로웨이 탐정 사무소',index:'02',text:''},
-    police:{title:'ASHPORT CONSTABULARY',subtitle:'애쉬포트 경찰대',index:'03',text:''}
-  };
+  "mafia": {
+    "title": "THE BLACK CROWN",
+    "subtitle": "블랙 크라운 · Black Crown Hotel",
+    "index": "01",
+    "motto": "A Crown Built upon Sin.",
+    "intro": "애쉬포트의 화려한 밤을 지배하는 검은 왕관. 그들은 법의 바깥에서 살아가지만, 그들만의 철칙 아래 움직인다. 왕관의 이름 아래 넘지 말아야 할 선은 분명히 존재한다.",
+    "leader": "Victor Vane · 빅터 베인",
+    "hq": "Black Crown Hotel · 블랙 크라운 호텔",
+    "established": "미확정",
+    "sections": [
+      [
+        "HISTORY",
+        "조직의 역사",
+        "애쉬포트의 항구와 공업이 발전하며 형성된 지하 사회에서 영향력을 넓혀온 범죄 조직이다. 전후의 혼란 속에서도 블랙 크라운 호텔을 중심으로 세력을 유지하고 있다. 수장인 빅터 베인은 전쟁에서 목격한 인간의 잔혹함을 계기로 조직에 엄격한 철칙을 세웠다."
+      ],
+      [
+        "PHILOSOPHY",
+        "신념과 철칙",
+        "조직원에게 상당한 자율성을 보장하되 비인륜적인 범죄는 결코 허용하지 않는다. 불필요한 폭력보다 협상을 우선하며, 조직의 이름과 그에 따르는 책임을 중요하게 여긴다. 이러한 철칙이 그들의 범죄를 정당화하는 것은 아니다."
+      ],
+      [
+        "OPERATIONS",
+        "주요 활동",
+        "호텔 운영과 사교계의 인맥 관리, 지하 사회의 정보 수집 및 거래를 통해 영향력을 유지한다. 스칼렛 밴스는 호텔과 정보망을, 카산드라 블레이크는 조직의 현장 지휘를 담당한다."
+      ],
+      [
+        "RELATIONS",
+        "다른 세력과의 관계",
+        "경찰과는 본래 대립하는 관계이며 홀로웨이 탐정 사무소와도 이해관계가 다르다. 다만 수장 빅터와 경찰서장 아서는 전쟁 당시 생사를 함께한 전우로, 서로에 대한 신뢰를 간직하고 있다."
+      ],
+      [
+        "OBJECTIVE",
+        "공조수사의 목적",
+        "자신들의 이름을 사칭하며 철칙에 위배되는 사건을 일으키는 PHANTOM의 정체를 밝히고 조직의 명예와 신념을 지키는 것이다. 이를 위해 지하 사회에서 확보한 정보를 공조수사에 제공한다."
+      ]
+    ]
+  },
+  "detective": {
+    "title": "HOLLOWAY DETECTIVE AGENCY",
+    "subtitle": "홀로웨이 탐정 사무소",
+    "index": "02",
+    "motto": "Truth Belongs to No One.",
+    "intro": "진실에는 소속도, 신분도 존재하지 않는다. 엘리너 홀로웨이가 이끄는 사설 탐정 사무소는 어떠한 세력에도 종속되지 않는 독립적인 입장에서 사건의 진상을 규명한다.",
+    "leader": "Eleanor Holloway · 엘리너 홀로웨이",
+    "hq": "Holloway Detective Agency · 홀로웨이 탐정 사무소",
+    "established": "미확정",
+    "sections": [
+      [
+        "HISTORY",
+        "조직의 역사",
+        "엘리너 홀로웨이가 설립한 사설 탐정 사무소로, 뛰어난 추리력과 사건 해결 능력을 바탕으로 애쉬포트에서 명성을 쌓아왔다. 서로 다른 재능을 지닌 구성원들이 협력하여 시민의 의뢰를 해결하며, 전후의 불안정한 사회에서도 독립적인 수사 활동을 이어가고 있다."
+      ],
+      [
+        "PHILOSOPHY",
+        "신념과 원칙",
+        "의뢰인의 지위나 재산보다 사건의 성격을 중요하게 여긴다. 직감이나 추측을 맹신하지 않고 증거와 진술을 검증하며, 누구에게 불리한 진실이든 왜곡하거나 은폐하지 않는다. 범죄에 대한 처벌은 법의 영역으로 남겨둔다."
+      ],
+      [
+        "OPERATIONS",
+        "주요 활동",
+        "의뢰 수주, 현장 탐문, 증거 수집과 검증, 종합 추리를 수행한다. 에드워드 콜드웰은 현장 탐문과 추적 조사를, 샤를로트 핀치는 사진 촬영 및 물적 증거 확보를, 엘리너는 확보된 단서의 종합과 사건의 진상 규명을 담당한다."
+      ],
+      [
+        "RELATIONS",
+        "다른 세력과의 관계",
+        "경찰이나 블랙 크라운 어느 쪽의 지시에도 종속되지 않는다. 공조 과정에서 양측의 정보를 활용하되 그 신뢰성을 독자적으로 검증하며, 필요한 경우 두 조직의 판단에도 이의를 제기한다."
+      ],
+      [
+        "OBJECTIVE",
+        "공조수사의 목적",
+        "아서 휘트록의 요청으로 수사에 합류하였다. PHANTOM과 연관된 사건들의 공통점을 찾아내고, 증거와 논리에 근거하여 배후의 정체 및 은폐된 진실을 밝혀내는 것이 목적이다."
+      ]
+    ]
+  },
+  "police": {
+    "title": "ASHPORT CONSTABULARY",
+    "subtitle": "애쉬포트 경찰대",
+    "index": "03",
+    "motto": "For the Order We Uphold.",
+    "intro": "전쟁이 끝난 뒤에도 질서를 지키기 위한 싸움은 끝나지 않았다. 애쉬포트 경찰대는 불안정한 전후 사회 속에서 법을 집행하고 시민의 안전을 수호하기 위해 존재한다.",
+    "leader": "Arthur Whitlock · 아서 휘트록",
+    "hq": "Ashport Police Headquarters · 애쉬포트 경찰서",
+    "established": "미확정",
+    "sections": [
+      [
+        "HISTORY",
+        "조직의 역사",
+        "애쉬포트의 공공질서와 치안을 담당하는 경찰 조직이다. 전쟁 이후 도시가 재건되는 과정에서 늘어나는 범죄와 실종 사건에 대응하고 있다. 현재는 전쟁을 경험한 아서 휘트록이 경찰서장으로서 조직을 이끌고 있다."
+      ],
+      [
+        "PHILOSOPHY",
+        "신념과 원칙",
+        "시민의 안전과 법질서의 회복을 최우선으로 삼는다. 혐의만으로 범인을 단정하지 않으며, 적법한 증거와 절차를 통해 사건을 해결하고 책임을 묻는 것을 원칙으로 한다. 범죄 조직과의 협력 또한 범죄 자체를 용인한다는 의미는 아니다."
+      ],
+      [
+        "OPERATIONS",
+        "주요 활동",
+        "도시의 치안 유지, 범죄 수사, 실종자 조사, 현장 보존 및 증거 확보를 담당한다. 공조수사에서 확보한 정보를 법적 절차에 따라 확인하고, 필요한 경우 용의자를 체포하여 사법기관에 사건을 넘긴다."
+      ],
+      [
+        "RELATIONS",
+        "다른 세력과의 관계",
+        "블랙 크라운과는 본래 법을 집행하는 자와 법을 어기는 자의 관계다. 그러나 아서는 오랜 전우인 빅터의 제안을 받아들이고, 객관적인 수사를 위해 홀로웨이 탐정 사무소에 협력을 요청하였다."
+      ],
+      [
+        "OBJECTIVE",
+        "공조수사의 목적",
+        "불법 약물 밀반입과 동료 경찰관들의 의문사, 시민들의 잇따른 실종 사건을 해결하는 것이다. PHANTOM의 실체를 밝혀 적법한 절차로 책임을 묻고 애쉬포트의 시민들이 잃어버린 안전과 질서를 되찾으려 한다."
+      ]
+    ]
+  }
+};
   const q=id=>document.getElementById(id),world=q('world'),worldOpen=q('worldOpen'),worldBack=q('worldBack'),worldMenu=q('worldMenu'),mapWrap=q('mapWrap'),worldReader=q('worldReader'),worldSheet=q('worldSheet');
   let worldTimer=0,worldTimer2=0,lastHotspot=null;
-  function fillLore(el,value){el.textContent=value.trim()||'아직 등록된 설정이 없습니다. 이곳에 세계관 기록이 추가될 예정입니다.';el.classList.toggle('placeholder',!value.trim());}
+  function fillOrganization(el,record){
+    el.replaceChildren();el.classList.remove('placeholder');
+    const add=(parent,tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;parent.append(n);return n;};
+    add(el,'p','org-motto',record.motto);add(el,'p','org-intro',record.intro);
+    const facts=add(el,'dl','org-facts');
+    for(const [label,value] of [['ORGANIZATION',record.title],['ESTABLISHED',record.established],['HEADQUARTERS',record.hq],['LEADER',record.leader]]){const row=add(facts,'div');add(row,'dt','',label);add(row,'dd','',value);}
+    for(const [en,ko,body] of record.sections){const section=add(el,'section','org-section');add(section,'div','org-en',en);add(section,'h4','',ko);add(section,'p','',body);}
+  }
   // v0.22: world archive; fixed layout, progressive glyph reveal, scoped foley.
   const waChapters=[
     {en:'ASHPORT, 1947.',ko:'전쟁이 지나간 도시',color:'#74634c',body:`<p>1947년, 애쉬포트.</p><p>항구와 공업을 중심으로 성장한 이 도시는 오랜 전쟁을 뒤로하고 재건에 몰두하고 있었다. 항구에는 다시 선박들이 드나들었고, 멈추었던 공장의 굴뚝에서는 검은 연기가 피어올랐다.</p><p>거리에는 일상을 되찾으려는 시민들로 활기가 돌기 시작했다. 그러나 전쟁이 남긴 상흔은 여전히 도시 곳곳에 깊게 자리 잡고 있었다.</p><div class="wa-closing"><p style="color:#65513c">전쟁은 끝났다.</p><p style="color:#87483f">그러나 평화가 찾아온 것은 아니었다.</p></div>`},
@@ -869,7 +1029,7 @@ body:has(#rosterDialog[open])> .creo-credit{visibility:hidden;}
   function worldGoBack(){if(phase!=='world')return;const v=world.dataset.view;if(v==='sheet'){document.querySelectorAll('.map-hotspot').forEach(b=>b.classList.remove('marked'));worldView('map');}else if(v==='menu')closeWorld();else worldView('menu');}
   worldOpen.addEventListener('click',openWorld);worldBack.addEventListener('click',worldGoBack);
   q('readWorld').addEventListener('click',()=>{if(phase==='world')worldView('reader');});q('readFactions').addEventListener('click',()=>{if(phase==='world'){lastHotspot=null;worldView('map');}});
-  document.querySelectorAll('.map-hotspot').forEach(btn=>btn.addEventListener('click',()=>{if(phase!=='world'||world.dataset.view!=='map')return;lastHotspot=btn;btn.classList.add('marked');const record=loreRecords[btn.dataset.lore];q('sheetTitle').textContent=record.title;q('sheetSubtitle').textContent=record.subtitle;q('sheetIndex').textContent='FACTION RECORD / '+record.index;fillLore(q('sheetText'),record.text);worldView('sheet');}));
+  document.querySelectorAll('.map-hotspot').forEach(btn=>btn.addEventListener('click',()=>{if(phase!=='world'||world.dataset.view!=='map')return;lastHotspot=btn;btn.classList.add('marked');const record=loreRecords[btn.dataset.lore];q('sheetTitle').textContent=record.title;q('sheetSubtitle').textContent=record.subtitle;q('sheetIndex').textContent='FACTION RECORD / '+record.index;worldSheet.dataset.kind=btn.dataset.lore;fillOrganization(q('sheetText'),record);worldView('sheet');}));
   q('sheetClose').addEventListener('click',worldGoBack);
   q('rosterClose').addEventListener('click',rBack);
   rosterDialog.addEventListener('close',()=>{if(phase==='faction')rosterOpen.focus({preventScroll:true});});
